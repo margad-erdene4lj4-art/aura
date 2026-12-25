@@ -1,0 +1,2319 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURA SLIDES — Дээд Зэрэглэлийн PowerPoint Загварууд</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-warm: #fffaf5;
+      --surface: #ffffff;
+      --surface-soft: #fff7ed;
+      --text: #1c1917;
+      --muted: #78716c;
+      --orange: #f97316;
+      --orange-deep: #ea580c;
+      --orange-light: #ffedd5;
+      --orange-border: #fed7aa;
+      --aura-gold: #facc15;
+      --aura-bright: #fde047;
+      --aura-amber: #f59e0b;
+      --fb: #0084ff;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --border: #f1e6dc;
+      --radius: 18px;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font-sans); }
+    html { scroll-behavior: smooth; }
+    body {
+      background: linear-gradient(180deg, #fffaf5 0%, #ffffff 28%, #fffaf5 100%);
+      color: var(--text);
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1220px; margin: 0 auto; padding: 0 20px; }
+
+    /* =========================================================
+       GOLDEN-YELLOW LUXURY AURA ANIMATIONS
+    ========================================================= */
+    @keyframes auraRadiate {
+      0%, 100% {
+        box-shadow: 0 0 18px rgba(250, 204, 21, 0.38), 0 0 38px rgba(253, 224, 71, 0.24), 0 12px 28px rgba(245, 158, 11, 0.14);
+      }
+      50% {
+        box-shadow: 0 0 28px rgba(250, 204, 21, 0.65), 0 0 58px rgba(253, 224, 71, 0.4), 0 16px 36px rgba(245, 158, 11, 0.22);
+      }
+    }
+
+    @keyframes bannerAuraGlow {
+      0%, 100% { opacity: 0.72; transform: scale(0.995); }
+      50% { opacity: 1; transform: scale(1.015); }
+    }
+
+    @keyframes bannerBorderRadiate {
+      0%, 100% {
+        box-shadow: 0 0 26px rgba(250, 204, 21, 0.45), 0 0 60px rgba(253, 224, 71, 0.28), 0 18px 42px rgba(245, 158, 11, 0.2);
+      }
+      50% {
+        box-shadow: 0 0 42px rgba(250, 204, 21, 0.75), 0 0 92px rgba(253, 224, 71, 0.45), 0 24px 54px rgba(249, 115, 22, 0.28);
+      }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulseBadge {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.14); }
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+    .shake { animation: shake 0.38s ease; }
+
+    /* =========================================================
+       INTRO OPENING ANIMATION
+    ========================================================= */
+    #introOverlay {
+      position: fixed; inset: 0; z-index: 9999;
+      background: radial-gradient(circle at 50% 45%, #fef9c3 0%, #fff7ed 36%, #ffffff 74%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      overflow: hidden; transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+    }
+    #introOverlay.hide { opacity: 0; transform: translateY(-18px) scale(1.02); pointer-events: none; }
+    .intro-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 26px; opacity: 0; animation: fadeUp 0.6s var(--ease) 0.1s forwards; }
+    .intro-stage {
+      position: relative; width: 100%; max-width: 960px; height: 190px;
+      display: flex; align-items: center; overflow: hidden;
+      mask-image: linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%);
+    }
+    .intro-selector {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      width: 244px; height: 146px; border: 2.5px solid var(--aura-gold); border-radius: 18px;
+      z-index: 5; pointer-events: none;
+      box-shadow: 0 0 0 6px rgba(250, 204, 21, 0.2), 0 18px 38px rgba(245, 158, 11, 0.28);
+      transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+    }
+    .intro-selector.locked { transform: translate(-50%, -50%) scale(1.08); box-shadow: 0 0 0 10px rgba(253, 224, 71, 0.28), 0 22px 48px rgba(250, 204, 21, 0.45); }
+    .intro-pick-badge {
+      position: absolute; top: -13px; left: 50%; transform: translateX(-50%) scale(0.7);
+      background: linear-gradient(135deg, #facc15, #f97316); color: #1c1917;
+      font-size: 0.7rem; font-weight: 800; letter-spacing: 0.06em; padding: 4px 12px;
+      border-radius: 999px; opacity: 0; white-space: nowrap; transition: all 0.35s var(--ease);
+    }
+    .intro-selector.locked .intro-pick-badge { opacity: 1; transform: translateX(-50%) scale(1); }
+    .intro-track { display: flex; align-items: center; gap: 18px; will-change: transform; }
+    .mini-slide { flex: 0 0 224px; height: 128px; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid rgba(250, 204, 21, 0.55); box-shadow: 0 10px 24px rgba(245, 158, 11, 0.14); transition: transform 0.35s var(--ease); }
+    .mini-slide.chosen { transform: scale(1.07); z-index: 4; }
+    .mini-bar { height: 6px; width: 42px; border-radius: 4px; opacity: 0.85; }
+    .mini-title { font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; line-height: 1.2; }
+    .mini-lines { display: flex; gap: 6px; align-items: flex-end; height: 24px; }
+    .mini-col { width: 10px; border-radius: 3px; opacity: 0.75; }
+    .intro-status { margin-top: 22px; font-size: 0.9rem; font-weight: 700; color: var(--muted); transition: color 0.3s ease; }
+    .intro-skip { position: absolute; bottom: 24px; right: 26px; background: #fff; border: 1px solid var(--border); color: var(--muted); padding: 7px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+    .intro-skip:hover { color: var(--orange-deep); border-color: var(--orange-border); }
+
+    /* =========================================================
+       TOP WARNING BANNER
+    ========================================================= */
+    .top-warning-banner { background: linear-gradient(90deg, #991b1b 0%, #dc2626 50%, #ea580c 100%); color: #ffffff; padding: 9px 18px; font-size: 0.84rem; font-weight: 700; border-bottom: 1px solid rgba(255, 255, 255, 0.2); }
+    .top-warning-inner { max-width: 1220px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .top-warning-btn { background: #ffffff; color: #b91c1c; border: none; padding: 5px 14px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; cursor: pointer; white-space: nowrap; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16); transition: transform 0.2s; }
+    .top-warning-btn:hover { transform: scale(1.04); }
+
+    /* =========================================================
+       HEADER, BRAND & 30s ANIME ENERGY BLAST STAGE
+    ========================================================= */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: 10px; flex-wrap: wrap; padding: 8px 0; }
+
+    .brand-stage-wrap { position: relative; display: flex; align-items: center; }
+    .logo { display: flex; align-items: center; gap: 9px; font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; color: var(--text); text-decoration: none; position: relative; z-index: 2; transition: transform 0.18s ease; }
+    .logo.recoil { transform: scale(1.05); }
+    .logo-badge { background: linear-gradient(135deg, #facc15, #f97316); color: #1c1917; font-family: var(--font-sans); padding: 4px 11px; border-radius: 9px; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.06em; box-shadow: 0 0 18px rgba(250, 204, 21, 0.55); }
+
+    /* Анимэ дүр гарнаасаа алтлаг шар энерги гарган дэлбэлэх хэсэг */
+    .anime-stage {
+      position: absolute;
+      left: calc(100% + 10px);
+      top: 50%;
+      transform: translateY(-50%);
+      width: 230px;
+      height: 76px;
+      pointer-events: none;
+      overflow: visible;
+      z-index: 70;
+    }
+    @media (max-width: 640px) {
+      .anime-stage { transform: translateY(-50%) scale(0.72); transform-origin: left center; }
+    }
+
+    .anime-aura-ring {
+      position: absolute; left: -6px; top: 50%; width: 74px; height: 74px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(253, 224, 71, 0.75) 0%, rgba(250, 204, 21, 0.4) 48%, rgba(249, 115, 22, 0.18) 68%, transparent 78%);
+      transform: translateY(-50%) scale(0.3); opacity: 0;
+      transition: all 0.4s var(--ease);
+    }
+    .anime-stage.active .anime-aura-ring { opacity: 1; transform: translateY(-50%) scale(1.18); animation: auraPulseFast 0.45s ease-in-out infinite alternate; }
+    .anime-stage.vanish .anime-aura-ring { opacity: 0; transform: translateY(-50%) scale(0.3); animation: none; }
+
+    @keyframes auraPulseFast {
+      from { transform: translateY(-50%) scale(1.08); filter: blur(1px); }
+      to { transform: translateY(-50%) scale(1.26); filter: blur(3px); }
+    }
+
+    .anime-char {
+      position: absolute; left: 0; top: 50%; width: 66px; height: 66px; opacity: 0;
+      transform: translateY(-50%) scale(0.45) translateX(-16px);
+      filter: drop-shadow(0 0 8px #fde047) drop-shadow(0 0 18px #f59e0b);
+      transition: all 0.42s var(--ease);
+    }
+    .anime-stage.active .anime-char { opacity: 1; transform: translateY(-50%) scale(1) translateX(0); }
+    .anime-stage.shoot .anime-char { transform: translateY(-50%) scale(1.05) translateX(-3px); }
+    .anime-stage.vanish .anime-char { opacity: 0; transform: translateY(-68%) scale(0.75); }
+
+    /* Гар дээр бөөгнөрөх алтлаг-шар энергийн бөмбөлөг */
+    .hand-orb {
+      position: absolute; left: 58px; top: 52%; width: 24px; height: 24px; border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 0%, #fef08a 42%, #facc15 72%, #f97316 100%);
+      box-shadow: 0 0 18px #fde047, 0 0 36px #facc15, 0 0 52px #f97316;
+      transform: translate(-50%, -50%) scale(0); opacity: 0;
+    }
+    .anime-stage.charge .hand-orb { animation: handOrbCharge 0.56s ease-in-out forwards; }
+    .anime-stage.shoot .hand-orb { animation: handOrbBlast 0.35s ease-out forwards; }
+
+    @keyframes handOrbCharge {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.1); }
+      65% { opacity: 1; transform: translate(-50%, -50%) scale(1.32); }
+      100% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
+    }
+    @keyframes handOrbBlast {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(1.4); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(0.2); }
+    }
+
+    /* Гарнаас цацрах алтлаг-шар энергийн туяа */
+    .anime-beam {
+      position: absolute; left: 58px; top: 52%; width: 120px; height: 14px; border-radius: 999px;
+      background: linear-gradient(90deg, #facc15 0%, #fef08a 45%, #ffffff 100%);
+      box-shadow: 0 0 16px #fde047, 0 0 34px #f59e0b;
+      transform-origin: left center;
+      transform: translateY(-50%) scaleX(0); opacity: 0;
+    }
+    .anime-stage.shoot .anime-beam { animation: energyBeamShoot 0.38s cubic-bezier(0.15, 0.9, 0.3, 1) forwards; }
+
+    @keyframes energyBeamShoot {
+      0% { opacity: 1; transform: translateY(-50%) scaleX(0.08); }
+      55% { opacity: 1; transform: translateY(-50%) scaleX(1.06); height: 16px; }
+      100% { opacity: 0; transform: translateY(-50%) translateX(48px) scaleX(0.45); height: 6px; }
+    }
+
+    /* Дэлбэрэлт */
+    .anime-explosion {
+      position: absolute; left: 178px; top: 52%; width: 100px; height: 100px;
+      transform: translate(-50%, -50%); pointer-events: none;
+    }
+    .exp-core {
+      position: absolute; inset: 22px; border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 0%, #fef08a 38%, #facc15 62%, #f97316 84%, transparent 100%);
+      opacity: 0; transform: scale(0.1);
+    }
+    .anime-stage.explode .exp-core { animation: expCoreBlast 0.7s var(--ease) forwards; }
+    @keyframes expCoreBlast {
+      0% { opacity: 1; transform: scale(0.2); }
+      30% { opacity: 1; transform: scale(1.75); }
+      100% { opacity: 0; transform: scale(2.25); }
+    }
+
+    .exp-ring {
+      position: absolute; inset: 14px; border-radius: 50%;
+      border: 3.5px solid #fde047; box-shadow: 0 0 22px #facc15;
+      opacity: 0; transform: scale(0.2);
+    }
+    .exp-ring-2 {
+      position: absolute; inset: 20px; border-radius: 50%;
+      border: 2.5px solid #f97316; box-shadow: 0 0 16px #f97316;
+      opacity: 0; transform: scale(0.2);
+    }
+    .anime-stage.explode .exp-ring { animation: expRingWave 0.78s var(--ease) forwards; }
+    .anime-stage.explode .exp-ring-2 { animation: expRingWave 0.78s var(--ease) 0.1s forwards; }
+    @keyframes expRingWave {
+      0% { opacity: 1; transform: scale(0.2); }
+      100% { opacity: 0; transform: scale(2.1); border-width: 1px; }
+    }
+
+    .exp-spark {
+      position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; border-radius: 50%;
+      background: #fef08a; box-shadow: 0 0 10px #facc15, 0 0 16px #f97316;
+      opacity: 0; transform: translate(-50%, -50%);
+    }
+    .anime-stage.explode .exp-spark { animation: sparkFly 0.72s var(--ease) forwards; }
+    @keyframes sparkFly {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0.2); }
+    }
+
+    .exp-label {
+      position: absolute; left: 50%; top: 0; transform: translateX(-50%) scale(0.5);
+      font-size: 0.7rem; font-weight: 900; color: #ea580c;
+      text-shadow: 0 0 8px #fef08a, 0 1px 2px #fff;
+      letter-spacing: 0.05em; white-space: nowrap; opacity: 0;
+    }
+    .anime-stage.explode .exp-label { animation: expTextPop 0.9s var(--ease) forwards; }
+    @keyframes expTextPop {
+      0% { opacity: 0; transform: translateX(-50%) translateY(10px) scale(0.5); }
+      35% { opacity: 1; transform: translateX(-50%) translateY(-6px) scale(1.2); }
+      100% { opacity: 0; transform: translateX(-50%) translateY(-18px) scale(0.95); }
+    }
+
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 15px; border-radius: 11px; font-size: 0.85rem; font-weight: 700;
+      border: none; cursor: pointer; text-decoration: none; white-space: nowrap; position: relative;
+      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), background 0.2s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: linear-gradient(135deg, var(--orange), var(--orange-deep)); color: #fff; box-shadow: 0 6px 16px rgba(249, 115, 22, 0.24); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(234, 88, 12, 0.32); }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: var(--surface-soft); border-color: var(--orange-border); }
+    .btn-creator { background: var(--surface-soft); color: var(--orange-deep); border: 1px solid var(--orange-border); }
+    .btn-creator:hover { background: var(--orange); color: #fff; transform: translateY(-1px); }
+    .btn-fb { background: var(--fb); color: #fff; }
+    .btn-fb:hover { background: #0070db; transform: translateY(-1px); }
+    .btn-call { background: #1c1917; color: #fff; }
+    .btn-call:hover { background: #292524; transform: translateY(-1px); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #15803d; }
+    .btn-dev { background: linear-gradient(135deg, #1c1917, #44403c); color: #fff; }
+    .btn-dev:hover { transform: translateY(-1px); }
+    .btn-danger { background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; }
+    .btn-danger:hover { background: #fee2e2; }
+    .btn-sm { padding: 6px 11px; font-size: 0.79rem; border-radius: 8px; }
+
+    .notif-pill { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--orange); color: #fff; font-size: 0.72rem; font-weight: 800; animation: pulseBadge 1.6s infinite; }
+
+    /* =========================================================
+       TOP HERO BANNER (IMAGE OR VIDEO + GOLDEN AURA)
+    ========================================================= */
+    .banner-section { padding-top: 22px; animation: fadeUp 0.65s var(--ease) both; }
+    .top-banner-wrap { position: relative; margin-bottom: 18px; }
+
+    .banner-aura-halo {
+      position: absolute; inset: -12px; border-radius: 30px;
+      background: linear-gradient(135deg, rgba(253, 224, 71, 0.72), rgba(250, 204, 21, 0.48), rgba(249, 115, 22, 0.48), rgba(253, 224, 71, 0.72));
+      filter: blur(22px); z-index: 0; pointer-events: none;
+      animation: bannerAuraGlow 3.8s ease-in-out infinite;
+    }
+
+    .top-banner-card {
+      position: relative; z-index: 1; border-radius: 22px; overflow: hidden;
+      min-height: 245px; display: flex; flex-direction: column; justify-content: space-between;
+      border: 2px solid rgba(253, 224, 71, 0.85); background: #1c1917;
+      animation: bannerBorderRadiate 3.8s ease-in-out infinite;
+    }
+
+    .top-banner-media {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; display: block; z-index: 0; transition: transform 0.8s var(--ease);
+    }
+    .top-banner-card:hover .top-banner-media { transform: scale(1.02); }
+
+    .top-banner-scrim {
+      position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(180deg, rgba(28, 25, 23, 0.25) 0%, rgba(28, 25, 23, 0.55) 55%, rgba(28, 25, 23, 0.86) 100%);
+      pointer-events: none;
+    }
+
+    .banner-top-bar { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 16px 22px 0; flex-wrap: wrap; }
+
+    .hero-pill {
+      display: inline-flex; align-items: center; background: rgba(254, 249, 195, 0.94); color: #92400e;
+      border: 1px solid #fde047; padding: 4px 13px; border-radius: 999px; font-size: 0.72rem; font-weight: 800;
+      letter-spacing: 0.04em; text-transform: uppercase; box-shadow: 0 4px 16px rgba(250, 204, 21, 0.35);
+    }
+
+    .banner-edit-btn {
+      display: none; align-items: center; gap: 6px; background: rgba(28, 25, 23, 0.78);
+      backdrop-filter: blur(8px); color: #fde047; border: 1px solid rgba(250, 204, 21, 0.65);
+      padding: 6px 13px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: all 0.2s ease;
+    }
+    .banner-edit-btn:hover { background: #facc15; color: #1c1917; transform: scale(1.04); }
+
+    .banner-bottom-content { position: relative; z-index: 2; padding: 26px 24px 20px; display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+    .banner-text-col { max-width: 720px; }
+    .banner-text-col h1 { font-family: var(--font-display); font-size: clamp(1.65rem, 3.3vw, 2.55rem); font-weight: 800; color: #ffffff; line-height: 1.14; margin-bottom: 7px; text-shadow: 0 2px 16px rgba(0, 0, 0, 0.45); }
+    .banner-text-col p { color: rgba(255, 255, 255, 0.9); font-size: 0.94rem; font-weight: 500; }
+
+    .steps-badge-dark {
+      background: rgba(255, 255, 255, 0.14); backdrop-filter: blur(10px);
+      border: 1px solid rgba(253, 224, 71, 0.45); color: #fef08a; padding: 8px 14px;
+      border-radius: 12px; font-size: 0.78rem; font-weight: 700; white-space: nowrap;
+    }
+
+    @media (max-width: 680px) {
+      .top-banner-card { min-height: 210px; }
+      .steps-badge-dark { white-space: normal; }
+    }
+
+    /* Filter Bar */
+    .filter-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; background: #ffffff; border: 1px solid var(--border); padding: 9px 15px; border-radius: 16px; margin-bottom: 14px; box-shadow: 0 6px 20px rgba(249, 115, 22, 0.05); }
+    .filters { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .filter-btn { padding: 7px 14px; border-radius: 999px; border: 1px solid transparent; background: var(--bg-warm); color: var(--muted); font-weight: 700; font-size: 0.82rem; cursor: pointer; transition: all 0.2s var(--ease); }
+    .filter-btn:hover { color: var(--orange-deep); border-color: var(--orange-border); }
+    .filter-btn.active { background: linear-gradient(135deg, var(--orange), var(--orange-deep)); color: #fff; box-shadow: 0 4px 12px rgba(249, 115, 22, 0.25); }
+    .creator-menu-btn { padding: 7px 15px; border-radius: 999px; border: 1.5px solid var(--orange); background: #fff; color: var(--orange-deep); font-weight: 800; font-size: 0.82rem; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: all 0.25s var(--ease); }
+    .creator-menu-btn:hover { background: linear-gradient(135deg, var(--orange), var(--orange-deep)); color: #fff; box-shadow: 0 6px 16px rgba(249, 115, 22, 0.28); transform: translateY(-1px); }
+    .count-tag { font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+
+    /* =========================================================
+       3-COLUMN GRID WITH GOLDEN AURA
+    ========================================================= */
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; padding: 14px 4px 64px; }
+    @media (max-width: 980px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } .hide-mobile { display: none !important; } }
+
+    .card {
+      background: var(--surface); border: 1.5px solid rgba(250, 204, 21, 0.65); border-radius: var(--radius);
+      overflow: hidden; display: flex; flex-direction: column; opacity: 0; position: relative;
+      animation: fadeUp 0.6s var(--ease) forwards, auraRadiate 3.6s ease-in-out infinite;
+      transition: transform 0.35s var(--ease), border-color 0.35s ease;
+    }
+    .card:hover {
+      transform: translateY(-7px); border-color: #fde047;
+      box-shadow: 0 0 34px rgba(250, 204, 21, 0.78), 0 0 72px rgba(253, 224, 71, 0.45), 0 20px 40px rgba(245, 158, 11, 0.25) !important;
+    }
+
+    .card-thumb { position: relative; aspect-ratio: 16 / 9; background: #fef9c3; overflow: hidden; cursor: pointer; }
+    .card-thumb::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 24px rgba(253, 224, 71, 0.28); pointer-events: none; }
+    .card-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.55s var(--ease); }
+    .card:hover .card-thumb img { transform: scale(1.05); }
+
+    .badge-code { position: absolute; top: 10px; left: 10px; background: rgba(28, 25, 23, 0.86); color: #fde047; border: 1px solid rgba(250, 204, 21, 0.45); padding: 3px 9px; border-radius: 7px; font-size: 0.72rem; font-weight: 800; z-index: 2; }
+    .badge-slides { position: absolute; bottom: 10px; right: 10px; background: rgba(255, 255, 255, 0.95); color: var(--orange-deep); padding: 3px 9px; border-radius: 7px; font-size: 0.74rem; font-weight: 800; z-index: 2; }
+
+    .card-body { padding: 16px 18px; display: flex; flex-direction: column; flex: 1; background: linear-gradient(180deg, #ffffff 0%, #fffdf5 100%); }
+    .card-cat { font-size: 0.72rem; font-weight: 800; color: #d97706; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+    .card-title { font-family: var(--font-display); font-size: 1.12rem; font-weight: 700; line-height: 1.25; margin-bottom: 6px; }
+    .card-desc { font-size: 0.84rem; color: var(--muted); margin-bottom: 14px; flex: 1; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .card-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 12px; border-top: 1px solid rgba(250, 204, 21, 0.35); }
+    .price { font-family: var(--font-display); font-size: 1.22rem; font-weight: 800; }
+
+    /* =========================================================
+       MODALS
+    ========================================================= */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(28, 25, 23, 0.64); backdrop-filter: blur(7px); display: flex; align-items: center; justify-content: center; padding: 14px; z-index: 100; opacity: 0; pointer-events: none; transition: opacity 0.28s var(--ease); }
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+    .modal { background: #ffffff; border: 1px solid var(--border); border-radius: 22px; width: 100%; max-height: 94vh; overflow-y: auto; position: relative; box-shadow: 0 28px 60px rgba(28, 25, 23, 0.24); transform: scale(0.95) translateY(14px); transition: transform 0.35s var(--ease); }
+    .modal-backdrop.open .modal { transform: scale(1) translateY(0); }
+    .modal-lg { max-width: 900px; } .modal-md { max-width: 520px; } .modal-sm { max-width: 460px; } .modal-xl { max-width: 980px; }
+
+    .modal-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 22px; border-bottom: 1px solid var(--border); background: #fff; position: sticky; top: 0; z-index: 10; }
+    .modal-header h2 { font-family: var(--font-display); font-size: 1.22rem; }
+    .modal-close { background: var(--surface-soft); color: var(--text); border: 1px solid var(--orange-border); width: 32px; height: 32px; border-radius: 50%; font-size: 0.95rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+    .modal-close:hover { background: var(--orange); color: #fff; transform: rotate(90deg); }
+
+    .critical-alert { background: #fef2f2; border: 1.5px solid #ef4444; color: #991b1b; padding: 11px 13px; border-radius: 12px; font-size: 0.83rem; font-weight: 700; line-height: 1.45; }
+    .warning-hero-box { padding: 24px 24px 22px; text-align: center; }
+    .warning-icon-circle { width: 62px; height: 62px; margin: 0 auto 14px; border-radius: 50%; background: #fef2f2; border: 2px solid #fecaca; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; }
+
+    .detail-grid { padding: 20px 22px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 760px) { .detail-grid { grid-template-columns: 1fr; } }
+    .slide-main { position: relative; border-radius: 14px; overflow: hidden; border: 2px solid rgba(250, 204, 21, 0.8); aspect-ratio: 16 / 9; animation: auraRadiate 3.4s ease-in-out infinite; }
+    .slide-main img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .slide-label { position: absolute; top: 10px; left: 10px; background: linear-gradient(135deg, #facc15, #f97316); color: #1c1917; padding: 4px 10px; border-radius: 7px; font-size: 0.72rem; font-weight: 800; }
+
+    .locked-title { font-size: 0.82rem; font-weight: 700; color: var(--muted); margin: 14px 0 8px; }
+    .locked-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .locked-slide { position: relative; aspect-ratio: 16 / 9; border-radius: 9px; overflow: hidden; border: 1px solid rgba(250, 204, 21, 0.55); box-shadow: 0 0 12px rgba(250, 204, 21, 0.22); }
+    .locked-slide img { width: 100%; height: 100%; object-fit: cover; filter: blur(7px) brightness(0.74); transform: scale(1.12); }
+    .lock-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; font-size: 0.72rem; font-weight: 800; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7); }
+
+    .buy-box { background: var(--bg-warm); border: 1px solid var(--orange-border); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 11px; }
+    .buy-notice { background: #ffffff; border: 1px solid var(--orange-border); color: #9a3412; padding: 10px 12px; border-radius: 10px; font-size: 0.83rem; line-height: 1.45; }
+    .code-copy-box { display: flex; align-items: center; justify-content: space-between; background: #fff; border: 1px dashed var(--orange); padding: 8px 12px; border-radius: 10px; font-size: 0.86rem; }
+
+    .auth-body { padding: 18px 22px 14px; }
+    .tabs { display: flex; background: var(--surface-soft); border: 1px solid var(--orange-border); padding: 4px; border-radius: 11px; margin-bottom: 14px; gap: 4px; }
+    .tab-btn { flex: 1; padding: 8px 10px; border: none; background: transparent; border-radius: 8px; font-weight: 700; font-size: 0.84rem; color: var(--muted); cursor: pointer; }
+    .tab-btn.active { background: #fff; color: var(--orange-deep); box-shadow: 0 2px 8px rgba(249, 115, 22, 0.14); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+    @media (max-width: 560px) { .grid-2 { grid-template-columns: 1fr; } }
+    .form-group { margin-bottom: 11px; }
+    .form-group label { display: block; font-size: 0.79rem; font-weight: 700; margin-bottom: 4px; color: var(--text); }
+    .form-control { width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 9px; font-size: 0.89rem; outline: none; background: #fff; transition: border-color 0.2s, box-shadow 0.2s; }
+    .form-control:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.13); }
+    textarea.form-control { min-height: 66px; resize: vertical; }
+
+    .msg-box { padding: 9px 12px; border-radius: 9px; font-size: 0.82rem; font-weight: 600; margin-bottom: 12px; display: none; }
+    .msg-error { background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; }
+    .msg-success { background: #f0fdf4; color: var(--success); border: 1px solid #bbf7d0; }
+
+    .auth-footer { padding: 9px 22px 13px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--border); background: #fffaf5; }
+    .developed-trigger { background: none; border: none; font-size: 0.76rem; font-weight: 700; color: #a8a29e; cursor: pointer; padding: 4px 10px; border-radius: 6px; margin-left: auto; }
+    .developed-trigger:hover { color: var(--orange-deep); background: var(--orange-light); }
+
+    /* Developer Panel */
+    .dev-layout { display: grid; grid-template-columns: 230px 1fr; min-height: 450px; }
+    @media (max-width: 720px) { .dev-layout { grid-template-columns: 1fr; } }
+    .dev-sidebar { background: var(--bg-warm); border-right: 1px solid var(--border); padding: 16px 12px; display: flex; flex-direction: column; gap: 6px; }
+    @media (max-width: 720px) { .dev-sidebar { flex-direction: row; overflow-x: auto; border-right: none; border-bottom: 1px solid var(--border); } }
+    .dev-nav-btn { display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; padding: 10px 13px; border: none; background: transparent; border-radius: 10px; font-size: 0.84rem; font-weight: 700; color: var(--muted); cursor: pointer; white-space: nowrap; transition: all 0.2s; }
+    .dev-nav-btn:hover { background: #fff; color: var(--orange-deep); }
+    .dev-nav-btn.active { background: linear-gradient(135deg, var(--orange), var(--orange-deep)); color: #fff; box-shadow: 0 6px 14px rgba(249, 115, 22, 0.22); }
+    .dev-nav-btn.active .notif-pill { background: #fff; color: var(--orange-deep); }
+
+    .dev-content { padding: 18px 22px; max-height: 76vh; overflow-y: auto; }
+    .dev-item-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 13px; border: 1px solid rgba(250, 204, 21, 0.5); border-radius: 12px; margin-bottom: 10px; background: var(--bg-warm); flex-wrap: wrap; box-shadow: 0 0 14px rgba(250, 204, 21, 0.14); }
+    .dev-item-info { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 200px; }
+    .dev-item-thumb { width: 78px; height: 44px; border-radius: 7px; object-fit: cover; border: 1px solid rgba(250, 204, 21, 0.7); }
+
+    .slides-strip { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; padding: 10px; background: var(--bg-warm); border: 1px dashed var(--orange-border); border-radius: 10px; min-height: 64px; align-items: center; }
+    .slide-chip { position: relative; width: 90px; height: 52px; border-radius: 8px; overflow: hidden; border: 1.5px solid var(--aura-gold); box-shadow: 0 0 10px rgba(250, 204, 21, 0.3); }
+    .slide-chip img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .slide-chip-del { position: absolute; top: 2px; right: 2px; width: 18px; height: 18px; border-radius: 50%; border: none; background: rgba(220, 38, 38, 0.92); color: #fff; font-size: 0.65rem; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+
+    .req-card { border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; background: #fff; }
+    .req-card.is-new { border-color: var(--orange); background: #fffaf5; box-shadow: 0 6px 18px rgba(249, 115, 22, 0.08); }
+    .req-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+    .req-badge-new { background: var(--orange-light); color: var(--orange-deep); padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; }
+    .req-badge-done { background: #dcfce7; color: var(--success); padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; }
+    .req-meta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 14px; font-size: 0.84rem; margin-bottom: 12px; }
+    @media (max-width: 560px) { .req-meta-grid { grid-template-columns: 1fr; } }
+    .req-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+
+    .scroll-top-btn { position: fixed; bottom: 22px; left: 22px; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--orange-border); background: #fff; color: var(--orange-deep); font-weight: 800; cursor: pointer; box-shadow: 0 8px 20px rgba(28, 25, 23, 0.12); opacity: 0; pointer-events: none; transform: translateY(10px); transition: all 0.3s var(--ease); z-index: 40; }
+    .scroll-top-btn.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+
+    .toast { position: fixed; bottom: 22px; right: 22px; background: #1c1917; color: #fff; border-left: 4px solid var(--aura-gold); padding: 12px 18px; border-radius: 11px; font-size: 0.88rem; font-weight: 600; box-shadow: 0 14px 30px rgba(28, 25, 23, 0.25); z-index: 999; opacity: 0; transform: translateY(18px); pointer-events: none; transition: all 0.32s var(--ease); }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    footer { background: #ffffff; border-top: 1px solid var(--border); padding: 26px 0; text-align: center; color: var(--muted); font-size: 0.86rem; }
+  </style>
+</head>
+<body>
+
+  <!-- 0. ВЭБСАЙТ НЭЭГДЭХ АНИМЭЙШН -->
+  <div id="introOverlay">
+    <div class="intro-brand">
+      <span class="logo-badge">AURA</span>
+      <span style="font-family:var(--font-display); font-weight:800; font-size:1.5rem;">SlideStudio</span>
+    </div>
+
+    <div class="intro-stage">
+      <div class="intro-selector" id="introSelector">
+        <span class="intro-pick-badge">✦ СОНГОГДЛОО</span>
+      </div>
+      <div class="intro-track" id="introTrack"></div>
+    </div>
+
+    <div class="intro-status" id="introStatus">Алтлаг Aura-тай PowerPoint загваруудыг бэлтгэж байна...</div>
+    <button type="button" class="intro-skip" id="introSkipBtn">Алгасах →</button>
+  </div>
+
+  <!-- Дээд анхааруулгын тууз -->
+  <div class="top-warning-banner" id="topWarningBanner" style="display:none;">
+    <div class="top-warning-inner">
+      <span>⚠️ <strong>АНХААРУУЛГА:</strong> Заавал бүртгүүлж/нэвтэрч байж захиалга өгнө үү! Биелүүлэхгүй бол захиалга алдаатай гарч, <u>таны төлбөр салхинд хийснэ!</u></span>
+      <button type="button" class="top-warning-btn" id="bannerAuthBtn">✦ Одоо Бүртгүүлэх / Нэвтрэх</button>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <!-- БРЭНД НЭР + 30 СЕКУНД ТУТАМД ГАРЧ ИРЭХ АНИМЭ ДҮР (ГАРНААСАА АЛТЛАГ ЭНЕРГИ ГАРГАН ДЭЛБЭЛЭХ) -->
+      <div class="brand-stage-wrap">
+        <a href="#top" class="logo" id="brandLogo">
+          <span class="logo-badge" id="brandBadge">AURA</span>
+          <span id="brandName">SlideStudio</span>
+        </a>
+
+        <div class="anime-stage" id="animeStage" aria-hidden="true">
+          <div class="anime-aura-ring"></div>
+          <!-- Анимэ дүр SVG (Гараа урагш сунгаж энерги гаргаж буй байрлал) -->
+          <svg class="anime-char" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Суурь Aura нөмрөг -->
+            <path d="M18 68 C14 48, 22 34, 34 32 C44 34, 48 48, 44 68 Z" fill="#1c1917" stroke="#fde047" stroke-width="2"/>
+            <!-- Шар энергийн ороолт -->
+            <path d="M22 39 Q32 45 43 39 L47 46 Q32 52 18 46 Z" fill="#f97316"/>
+            <!-- Толгой & Үс (Анимэ хурц үс) -->
+            <circle cx="32" cy="24" r="10.5" fill="#fff7ed" stroke="#1c1917" stroke-width="1.6"/>
+            <path d="M19 25 L16 14 L25 18 L28 7 L34 15 L43 8 L41 18 L48 16 L43 26 Q38 18 32 18 Q25 18 19 25 Z" fill="#1c1917" stroke="#facc15" stroke-width="1.2"/>
+            <!-- Алтлаг гэрэлтэх нүд -->
+            <ellipse cx="35" cy="24" rx="2.4" ry="1.6" fill="#facc15"/>
+            <circle cx="35.6" cy="23.8" r="0.8" fill="#ffffff"/>
+            <!-- Урагш сунгасан гар & алга -->
+            <path d="M38 41 L64 38 L66 43 L38 47 Z" fill="#1c1917" stroke="#fde047" stroke-width="1.4"/>
+            <circle cx="67" cy="40.5" r="4.2" fill="#fff7ed" stroke="#facc15" stroke-width="1.5"/>
+          </svg>
+          <!-- Гар дээр цэнэглэгдэх алтлаг энерги -->
+          <div class="hand-orb"></div>
+          <!-- Гарнаас харвах алтлаг-шар энергийн туяа -->
+          <div class="anime-beam"></div>
+          <!-- Дэлбэрэлт -->
+          <div class="anime-explosion" id="animeExplosion">
+            <div class="exp-core"></div>
+            <div class="exp-ring"></div>
+            <div class="exp-ring-2"></div>
+            <span class="exp-label">✦ AURA BLAST!</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <button type="button" id="headerCreatorBtn" class="btn btn-creator">✦ Creator</button>
+        <a id="headerPhoneLink" href="#" class="btn btn-outline hide-mobile">📞 <span id="headerPhoneText"></span></a>
+        <a id="headerFbLink" href="#" target="_blank" class="btn btn-fb hide-mobile">💬 Facebook</a>
+        <button id="openDevPanelBtn" class="btn btn-dev" style="display:none;">
+          ⚙️ Developer <span id="headerDevNotifBadge" class="notif-pill" style="display:none;">0</span>
+        </button>
+        <div id="userChip" style="display:none; align-items:center; gap:8px;">
+          <span id="userChipName" style="font-size:0.84rem; font-weight:700; color:#44403c;"></span>
+          <button id="logoutBtn" class="btn btn-outline btn-sm">Гарах</button>
+        </div>
+        <button id="openAuthBtn" class="btn btn-primary">Нэвтрэх / Бүртгүүлэх</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ВЭБСАЙТЫН ДЭЭД ХЭСЭГТ БАЙРЛАХ ГЭРЭЛТДЭГ BANNER (ЗУРАГ ЭСВЭЛ БИЧЛЭГ) -->
+  <section class="container banner-section" id="top">
+    <div class="top-banner-wrap">
+      <div class="banner-aura-halo"></div>
+
+      <div class="top-banner-card">
+        <img id="heroBannerImg" class="top-banner-media" src="" alt="AURA Banner" />
+        <video id="heroBannerVideo" class="top-banner-media" autoplay muted loop playsinline style="display:none;"></video>
+        <div class="top-banner-scrim"></div>
+
+        <div class="banner-top-bar">
+          <span class="hero-pill" id="heroPill"></span>
+          <button type="button" class="banner-edit-btn" id="devBannerEditBtn" title="Баннер зураг эсвэл бичлэг солих">
+            ✏️ Баннер зураг/бичлэг солих
+          </button>
+          <input type="file" id="quickBannerFile" accept="image/*,video/*" style="display:none;" />
+        </div>
+
+        <div class="banner-bottom-content">
+          <div class="banner-text-col">
+            <h1 id="heroTitle"></h1>
+            <p id="heroSubtitle"></p>
+          </div>
+          <div class="steps-badge-dark" id="stepsBar"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <div class="filters" id="filters"></div>
+      <div class="count-tag" id="templateCountTag"></div>
+    </div>
+  </section>
+
+  <!-- Grid -->
+  <main class="container">
+    <div class="grid" id="templateGrid"></div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p id="footerText"></p>
+    </div>
+  </footer>
+
+  <button class="scroll-top-btn" id="scrollTopBtn" title="Дээш буцах">↑</button>
+
+  <!-- ВЭБСАЙТ РУУ ОРОХОД ГАРАХ АНХААРУУЛГЫН ЦОНХ -->
+  <div class="modal-backdrop" id="entryWarningModal">
+    <div class="modal modal-sm" role="dialog" aria-modal="true">
+      <div class="modal-header" style="background:#fef2f2; border-bottom-color:#fecaca;">
+        <h2 style="color:#991b1b; font-size:1.15rem;">⚠️ Захиалга Өгөхөд Анхаар!</h2>
+        <button class="modal-close" data-close="entryWarningModal">✕</button>
+      </div>
+      <div class="warning-hero-box">
+        <div class="warning-icon-circle">⚠️</div>
+        <h3 style="font-family:var(--font-display); font-size:1.3rem; color:#1c1917; margin-bottom:10px;">
+          Бүртгүүлж / Нэвтэрч Байж Захиалга Өгнө үү!
+        </h3>
+        <div class="critical-alert" style="margin-bottom:18px; text-align:left;">
+          Та заавал бүртгүүлж эсвэл нэвтэрч байж захиалга өгөх ёстой. Хэрэв нэвтрэлгүйгээр захиалга өгч төлбөр шилжүүлбэл <strong>захиалга алдаатай гарч, таны төлбөр салхинд хийснэ!</strong>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <button type="button" id="entryGoAuthBtn" class="btn btn-primary" style="width:100%;">✦ Одоо Бүртгүүлэх / Нэвтрэх</button>
+          <button type="button" class="btn btn-outline btn-sm" data-close="entryWarningModal" style="width:100%;">Ойлголоо, эхлээд үзье</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Захиалга алдаатай гарсан цонх -->
+  <div class="modal-backdrop" id="orderBlockedModal">
+    <div class="modal modal-sm" role="dialog" aria-modal="true">
+      <div class="modal-header" style="background:#fef2f2; border-bottom-color:#fecaca;">
+        <h2 style="color:#b91c1c; font-size:1.15rem;">❌ ЗАХИАЛГА АЛДААТАЙ!</h2>
+        <button class="modal-close" data-close="orderBlockedModal">✕</button>
+      </div>
+      <div class="warning-hero-box">
+        <div class="warning-icon-circle">🚫</div>
+        <p style="font-size:0.95rem; font-weight:700; color:#991b1b; margin-bottom:16px;">
+          Та бүртгүүлж / нэвтрээгүй байгаа тул захиалга алдаатай гарлаа! Бүртгэлгүй захиалга өгвөл таны төлбөр салхинд хийсэх болно!
+        </p>
+        <button type="button" id="blockedGoAuthBtn" class="btn btn-primary" style="width:100%;">✦ Одоо Бүртгүүлэх / Нэвтрэх</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. Загварын Дэлгэрэнгүй Цонх -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal modal-lg" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div>
+          <span id="modalCode" style="font-size:0.74rem; font-weight:800; color:var(--orange-deep); letter-spacing:0.05em;"></span>
+          <h2 id="modalTitle"></h2>
+        </div>
+        <button class="modal-close" data-close="detailModal">✕</button>
+      </div>
+
+      <div class="detail-grid">
+        <div>
+          <div class="slide-main">
+            <span class="slide-label">✦ Slide 01 • Чөлөөтэй үзэх</span>
+            <img id="modalMainImg" src="" alt="Slide 1" />
+          </div>
+          <div class="locked-title" id="lockedCountText"></div>
+          <div class="locked-grid" id="lockedGrid"></div>
+        </div>
+
+        <div class="buy-box">
+          <div style="display:flex; justify-content:space-between; align-items:baseline;">
+            <span style="font-size:0.8rem; font-weight:700; color:var(--muted);">ҮНЭ</span>
+            <div id="modalPrice" class="price" style="font-size:1.75rem; color:var(--orange-deep);"></div>
+          </div>
+          <p id="modalDesc" style="font-size:0.88rem; color:#44403c;"></p>
+
+          <div class="critical-alert" id="detailAuthWarning" style="display:none;">
+            ⚠️ Заавал бүртгүүлж/нэвтэрч байж захиалга өгнө үү! Эс бөгөөс захиалга алдаатай гарч төлбөр тань салхинд хийснэ.
+          </div>
+
+          <div class="code-copy-box">
+            <span>Загварын код: <strong id="copyCodeText"></strong></span>
+            <button class="btn btn-primary btn-sm" id="copyCodeBtn">Хуулах</button>
+          </div>
+          <div class="buy-notice" id="modalBuyNotice"></div>
+          <a id="modalFbBtn" href="#" target="_blank" class="btn btn-fb" style="width:100%;">💬 Messenger-ээр Шууд Захиалах</a>
+          <a id="modalCallBtn" href="#" class="btn btn-call" style="width:100%;">📞 Утсаар Холбогдох: <span id="modalPhoneText"></span></a>
+          <div style="font-size:0.8rem; color:var(--muted); text-align:center;">
+            Facebook хаяг: <strong id="modalFbName" style="color:var(--text);"></strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. CREATOR — ТУСГАЙ POWERPOINT ЗАХИАЛГА -->
+  <div class="modal-backdrop" id="creatorModal">
+    <div class="modal modal-md" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div>
+          <span style="font-size:0.72rem; font-weight:800; color:var(--orange-deep); letter-spacing:0.06em;">CREATOR STUDIO</span>
+          <h2>Тусгай Загвар Захиалах</h2>
+        </div>
+        <button class="modal-close" data-close="creatorModal">✕</button>
+      </div>
+
+      <div class="auth-body">
+        <div class="critical-alert" id="creatorAuthWarning" style="display:none; margin-bottom:12px;">
+          ⚠️ Заавал бүртгүүлж/нэвтэрч байж захиалга өгнө үү! Биелүүлэхгүй бол захиалга алдаатай гарч, таны төлбөр салхинд хийснэ!
+        </div>
+
+        <div style="background:#fff7ed; border:1px solid var(--orange-border); padding:10px 13px; border-radius:10px; margin-bottom:13px; font-size:0.82rem; color:#9a3412;">
+          ✦ Хүссэн сэдэв, загвар, дизайны мэдээллээ бичээд илгээнэ үү. PowerPoint бэлэн болохоор бид таны <strong>утасны дугаар руу залгаж</strong> мэдэгдэнэ!
+        </div>
+
+        <div class="msg-box msg-success" id="creatorSuccessMsg"></div>
+
+        <form id="creatorRequestForm">
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Таны нэр</label>
+              <input type="text" id="reqCustomerName" class="form-control" placeholder="Жишээ: Тэмүүлэн" required />
+            </div>
+            <div class="form-group">
+              <label>Холбоо барих утас (Залгах дугаар)</label>
+              <input type="text" id="reqCustomerPhone" class="form-control" placeholder="Жишээ: 88112233" required />
+            </div>
+            <div class="form-group">
+              <label>Загвар (Ямар хэв маягтай байх)</label>
+              <input type="text" id="reqStyle" class="form-control" placeholder="Ж: Минимал, Бизнес" required />
+            </div>
+            <div class="form-group">
+              <label>Ямар хүмүүст харуулах вэ?</label>
+              <input type="text" id="reqAudience" class="form-control" placeholder="Ж: Хөрөнгө оруулагч, Багш" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Сэдэв (Илтгэлийн гол агуулга)</label>
+            <input type="text" id="reqTopic" class="form-control" placeholder="Жишээ: 2026 оны шинэ төслийн танилцуулга" required />
+          </div>
+
+          <div class="form-group">
+            <label>Дизайн & Өнгө, Нэмэлт хүсэлт</label>
+            <textarea id="reqDesignNotes" class="form-control" placeholder="Хүссэн өнгө, хэдэн slide байх, онцгой шаардлагаа бичнэ үү..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;">✦ Хүсэлт Илгээх</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Нэвтрэх / Бүртгүүлэх / Developed Цонх -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal modal-md" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h2 id="authModalTitle">Тавтай морилно уу</h2>
+        <button class="modal-close" data-close="authModal">✕</button>
+      </div>
+
+      <div class="auth-body">
+        <div class="tabs" id="userAuthTabs">
+          <button class="tab-btn active" data-user-tab="login">Нэвтрэх</button>
+          <button class="tab-btn" data-user-tab="register">Бүртгүүлэх</button>
+        </div>
+
+        <div class="msg-box msg-error" id="authError"></div>
+        <div class="msg-box msg-success" id="authSuccess"></div>
+
+        <form id="userLoginForm">
+          <div class="form-group">
+            <label>Утасны дугаар</label>
+            <input type="text" id="loginPhone" class="form-control" placeholder="Жишээ: 88112233" required />
+          </div>
+          <div class="form-group">
+            <label>Нууц үг</label>
+            <input type="password" id="loginPass" class="form-control" placeholder="••••••••" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Системд нэвтрэх</button>
+        </form>
+
+        <form id="userRegisterForm" style="display:none;">
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Таны нэр</label>
+              <input type="text" id="regName" class="form-control" placeholder="Анужин" required />
+            </div>
+            <div class="form-group">
+              <label>Утасны дугаар</label>
+              <input type="text" id="regPhone" class="form-control" placeholder="88112233" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Нууц үг үүсгэх</label>
+            <input type="password" id="regPass" class="form-control" placeholder="Хамгийн багадаа 4 тэмдэгт" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Бүртгэл үүсгэх</button>
+        </form>
+
+        <form id="devRegisterForm" style="display:none;">
+          <div style="background:#fff7ed; border:1px solid var(--orange-border); padding:9px 12px; border-radius:10px; margin-bottom:12px; font-size:0.8rem; color:#9a3412;">
+            🔑 <strong>Анхны Developer Бүртгэл:</strong> Нууц кодоор зөвхөн 1 удаа бүртгүүлнэ. Бүртгүүлсний дараа энэ хэсэг хаагдана.
+          </div>
+          <div class="form-group">
+            <label>Зөвшөөрлийн Нууц Код</label>
+            <input type="password" id="devRegSecret" class="form-control" placeholder="••••••••" required />
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Утасны дугаар</label>
+              <input type="text" id="devRegPhone" class="form-control" placeholder="Утас" required />
+            </div>
+            <div class="form-group">
+              <label>User (Хэрэглэгч)</label>
+              <input type="text" id="devRegUser" class="form-control" placeholder="User нэр" required />
+            </div>
+            <div class="form-group">
+              <label>Password</label>
+              <input type="password" id="devRegPass" class="form-control" placeholder="Нууц үг" required />
+            </div>
+            <div class="form-group">
+              <label>Үгэн Password</label>
+              <input type="password" id="devRegWordPass" class="form-control" placeholder="Үгэн түлхүүр" required />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Developer Бүртгүүлэх</button>
+          <button type="button" class="btn btn-outline btn-sm back-to-user" style="width:100%; margin-top:8px;">← Буцах</button>
+        </form>
+
+        <form id="devLoginForm" style="display:none;">
+          <div style="background:#fafaf9; border:1px solid var(--border); padding:9px 12px; border-radius:10px; margin-bottom:12px; font-size:0.8rem; color:#57534e;">
+            🛡️ <strong>Developer Нэвтрэлт:</strong> Бүртгүүлсэн 4 мэдээллээ оруулан нэвтэрнэ үү.
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label>1. Утасны дугаар</label>
+              <input type="text" id="devLoginPhone" class="form-control" placeholder="Утас" required />
+            </div>
+            <div class="form-group">
+              <label>2. User</label>
+              <input type="text" id="devLoginUser" class="form-control" placeholder="User нэр" required />
+            </div>
+            <div class="form-group">
+              <label>3. Password</label>
+              <input type="password" id="devLoginPass" class="form-control" placeholder="Password" required />
+            </div>
+            <div class="form-group">
+              <label>4. Үгэн Password</label>
+              <input type="password" id="devLoginWordPass" class="form-control" placeholder="Үгэн нууц үг" required />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-dev" style="width:100%;">Developer-ээр Нэвтрэх</button>
+          <button type="button" class="btn btn-outline btn-sm back-to-user" style="width:100%; margin-top:8px;">← Буцах</button>
+        </form>
+      </div>
+
+      <div class="auth-footer">
+        <span style="font-size:0.74rem; color:#a8a29e;">Aura Slides System</span>
+        <button type="button" class="developed-trigger" id="openDevTrigger">Developed</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Developer Удирдлагын Самбар -->
+  <div class="modal-backdrop" id="devModal">
+    <div class="modal modal-xl" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div>
+          <span style="font-size:0.72rem; font-weight:800; color:var(--orange-deep); letter-spacing:0.06em;">DEVELOPER STUDIO</span>
+          <h2>Удирдлагын Самбар</h2>
+        </div>
+        <button class="modal-close" data-close="devModal">✕</button>
+      </div>
+
+      <div class="dev-layout">
+        <aside class="dev-sidebar">
+          <button type="button" class="dev-nav-btn active" data-dev-tab="requests">
+            <span>🔔 Хүсэлтүүд</span>
+            <span class="notif-pill" id="sidebarNotifBadge" style="display:none;">0</span>
+          </button>
+          <button type="button" class="dev-nav-btn" data-dev-tab="texts">🖼️ Баннер & Текст</button>
+          <button type="button" class="dev-nav-btn" data-dev-tab="contact">📞 Холбоо барих</button>
+          <button type="button" class="dev-nav-btn" data-dev-tab="designs">🎨 Загварууд (<span id="devDesignCount">0</span>)</button>
+          <button type="button" class="dev-nav-btn" data-dev-tab="add" id="devAddTabBtn">➕ Загвар / Slide нэмэх</button>
+          <div style="margin-top:auto; padding-top:12px;">
+            <button type="button" id="resetDefaultBtn" class="btn btn-danger btn-sm" style="width:100%;">↺ Анхны загвар</button>
+          </div>
+        </aside>
+
+        <div class="dev-content">
+          <div id="devRequestsTab">
+            <div style="background:#fff7ed; border:1px solid var(--orange-border); padding:10px 14px; border-radius:11px; margin-bottom:14px; font-size:0.83rem; color:#9a3412;">
+              🔔 <strong>Ирсэн Creator захиалгууд:</strong> PowerPoint-ийг бэлэн болмогц захиалагчийн утас руу <strong>залгаж мэдэгдээд</strong>, "Болсон (Залгасан)" товчийг дарна уу.
+            </div>
+            <div id="devRequestsList"></div>
+          </div>
+
+          <form id="devTextsForm" style="display:none;">
+            <div class="grid-2">
+              <div class="form-group">
+                <label>🎬 Баннер Зураг эсвэл Бичлэг (.mp4, .jpg, .png)</label>
+                <input type="file" id="editBannerFile" class="form-control" accept="image/*,video/*" />
+              </div>
+              <div class="form-group">
+                <label>Эсвэл Зураг/Бичлэгийн линк (URL)</label>
+                <div style="display:flex; gap:6px;">
+                  <input type="text" id="editBannerUrl" class="form-control" placeholder="Зураг эсвэл .mp4 бичлэгийн линк" />
+                  <button type="button" id="resetBannerImgBtn" class="btn btn-outline btn-sm">Анхных</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Лого тэмдэг (Badge)</label>
+                <input type="text" id="editBrandBadge" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label>Брэндийн нэр</label>
+                <input type="text" id="editBrandName" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label>Дээд уриа (Pill)</label>
+                <input type="text" id="editHeroPill" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label>Алхам заавар</label>
+                <input type="text" id="editSteps" class="form-control" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Үндсэн том гарчиг</label>
+              <input type="text" id="editHeroTitle" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label>Дэлгэрэнгүй тайлбар</label>
+              <textarea id="editHeroSubtitle" class="form-control" required></textarea>
+            </div>
+            <div class="form-group">
+              <label>Доод хэсгийн текст (Footer)</label>
+              <input type="text" id="editFooterText" class="form-control" required />
+            </div>
+            <div style="text-align:right;">
+              <button type="submit" class="btn btn-primary">💾 Баннер ба Текст хадгалах</button>
+            </div>
+          </form>
+
+          <form id="devContactForm" style="display:none;">
+            <div class="grid-2">
+              <div class="form-group">
+                <label>Утасны дугаар</label>
+                <input type="text" id="editPhone" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label>Facebook хуудасны нэр</label>
+                <input type="text" id="editFbName" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label>Facebook линк (URL)</label>
+                <input type="text" id="editFbUrl" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label>Messenger линк (m.me/...)</label>
+                <input type="text" id="editMessengerUrl" class="form-control" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Худалдаж авах цонхны заавар текст</label>
+              <textarea id="editBuyNotice" class="form-control" required></textarea>
+            </div>
+            <div style="text-align:right;">
+              <button type="submit" class="btn btn-primary">💾 Холбоо барих хадгалах</button>
+            </div>
+          </form>
+
+          <div id="devDesignsList" style="display:none;"></div>
+
+          <form id="devDesignForm" style="display:none;">
+            <input type="hidden" id="editingIndex" value="-1" />
+            <div class="grid-2">
+              <div class="form-group">
+                <label>Загварын код (ж: AURA-07)</label>
+                <input type="text" id="designCode" class="form-control" placeholder="AURA-07" required />
+              </div>
+              <div class="form-group">
+                <label>Ангилал</label>
+                <input type="text" id="designCategory" class="form-control" list="catSuggestions" placeholder="Бизнес" required />
+                <datalist id="catSuggestions">
+                  <option value="Бизнес"></option>
+                  <option value="Боловсрол"></option>
+                  <option value="Маркетинг"></option>
+                  <option value="Тайлан"></option>
+                </datalist>
+              </div>
+              <div class="form-group">
+                <label>Загварын нэр</label>
+                <input type="text" id="designTitle" class="form-control" placeholder="Загварын нэр..." required />
+              </div>
+              <div class="form-group">
+                <label>Үнэ (ж: 25,000₮)</label>
+                <input type="text" id="designPrice" class="form-control" placeholder="25,000₮" required />
+              </div>
+              <div class="form-group">
+                <label>Нийт Slide тоо</label>
+                <input type="number" id="designSlides" class="form-control" min="2" value="20" required />
+              </div>
+              <div class="form-group">
+                <label>1-р Slide зураг оруулах (Компьютерээс)</label>
+                <input type="file" id="designImg1File" class="form-control" accept="image/*" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Эсвэл 1-р Slide зургийн линк (URL)</label>
+              <div style="display:flex; gap:8px; align-items:center;">
+                <input type="text" id="designImg1Url" class="form-control" placeholder="Зураг сонговол автоматаар бөглөгдөнө" />
+                <button type="button" id="clearSlide1Btn" class="btn btn-danger btn-sm">✕ Хасах</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Нэмэлт түгжээтэй Slide-ууд оруулах / хасах (Олноор сонгож болно)</label>
+              <input type="file" id="designExtraSlidesFile" class="form-control" accept="image/*" multiple />
+              <div class="slides-strip" id="extraSlidesStrip">
+                <span style="font-size:0.8rem; color:var(--muted);">Одоогоор нэмэлт слайд зураг алга (дээрээс зураг нэмнэ үү)</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Тайлбар</label>
+              <textarea id="designDesc" class="form-control" placeholder="Загварын онцлог, давуу тал..." required></textarea>
+            </div>
+
+            <div style="display:flex; gap:10px; justify-content:flex-end;">
+              <button type="button" id="cancelEditDesignBtn" class="btn btn-outline" style="display:none;">Цуцлах</button>
+              <button type="submit" class="btn btn-primary" id="saveDesignSubmitBtn">➕ Загвар нэмэх</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const DEV_SECRET_CODE = "89628906";
+
+    // =========================================================================
+    // INDEXEDDB — БАННЕР БИЧЛЭГ (VIDEO) ХАДГАЛАХ СИСТЕМ
+    // =========================================================================
+    const MEDIA_DB_NAME = "auraslides_media_db";
+    const MEDIA_STORE = "media";
+    let currentBannerVideoObjUrl = null;
+
+    function openMediaDb() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject("No IndexedDB");
+        const req = indexedDB.open(MEDIA_DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          if (!req.result.objectStoreNames.contains(MEDIA_STORE)) {
+            req.result.createObjectStore(MEDIA_STORE);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveBannerVideoBlob(blob) {
+      const db = await openMediaDb();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(MEDIA_STORE, "readwrite");
+        tx.objectStore(MEDIA_STORE).put(blob, "bannerVideo");
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function getBannerVideoBlob() {
+      try {
+        const db = await openMediaDb();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(MEDIA_STORE, "readonly");
+          const req = tx.objectStore(MEDIA_STORE).get("bannerVideo");
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+      } catch {
+        return null;
+      }
+    }
+
+    async function clearBannerVideoBlob() {
+      try {
+        const db = await openMediaDb();
+        const tx = db.transaction(MEDIA_STORE, "readwrite");
+        tx.objectStore(MEDIA_STORE).delete("bannerVideo");
+      } catch {}
+    }
+
+    // =========================================================================
+    // 30 СЕКУНД ТУТАМД АНИМЭ ДҮР ГАРНААСАА АЛТЛАГ ЭНЕРГИ ГАРГАН ДЭЛБЭЛЭХ
+    // =========================================================================
+    (function initAnimeSparks() {
+      const exp = document.getElementById("animeExplosion");
+      for (let i = 0; i < 12; i++) {
+        const angle = (i * 30) * (Math.PI / 180);
+        const dist = 34 + (i % 3) * 14;
+        const spark = document.createElement("div");
+        spark.className = "exp-spark";
+        spark.style.setProperty("--tx", `${Math.round(Math.cos(angle) * dist)}px`);
+        spark.style.setProperty("--ty", `${Math.round(Math.sin(angle) * dist)}px`);
+        exp.appendChild(spark);
+      }
+    })();
+
+    let animeBusy = false;
+    function triggerAnimeEnergyBlast() {
+      if (animeBusy) return;
+      animeBusy = true;
+      const stage = document.getElementById("animeStage");
+      const logo = document.getElementById("brandLogo");
+
+      stage.className = "anime-stage active";
+
+      setTimeout(() => {
+        stage.classList.add("charge");
+      }, 320);
+
+      setTimeout(() => {
+        stage.classList.remove("charge");
+        stage.classList.add("shoot");
+        logo.classList.add("recoil");
+      }, 900);
+
+      setTimeout(() => {
+        stage.classList.add("explode");
+        logo.classList.remove("recoil");
+      }, 1150);
+
+      setTimeout(() => {
+        stage.classList.add("vanish");
+      }, 2050);
+
+      setTimeout(() => {
+        stage.className = "anime-stage";
+        animeBusy = false;
+      }, 2550);
+    }
+
+    // =========================================================================
+    // БАННЕР БОЛОН INTRO
+    // =========================================================================
+    function createDefaultBanner() {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="420" viewBox="0 0 1400 420">
+          <defs>
+            <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#1c1917"/>
+              <stop offset="48%" stop-color="#7c2d12"/>
+              <stop offset="100%" stop-color="#ea580c"/>
+            </linearGradient>
+            <radialGradient id="glow1" cx="78%" cy="30%" r="45%">
+              <stop offset="0%" stop-color="rgba(253,224,71,0.55)"/>
+              <stop offset="100%" stop-color="rgba(253,224,71,0)"/>
+            </radialGradient>
+            <radialGradient id="glow2" cx="20%" cy="80%" r="40%">
+              <stop offset="0%" stop-color="rgba(249,115,22,0.45)"/>
+              <stop offset="100%" stop-color="rgba(249,115,22,0)"/>
+            </radialGradient>
+          </defs>
+          <rect width="1400" height="420" fill="url(#bg)"/>
+          <rect width="1400" height="420" fill="url(#glow1)"/>
+          <rect width="1400" height="420" fill="url(#glow2)"/>
+          <path d="M0,310 C320,210 560,390 920,240 C1140,145 1290,220 1400,160 L1400,420 L0,420 Z" fill="rgba(255,255,255,0.06)"/>
+          <circle cx="1150" cy="115" r="95" fill="none" stroke="rgba(253,224,71,0.35)" stroke-width="2"/>
+          <circle cx="1150" cy="115" r="145" fill="none" stroke="rgba(250,204,21,0.2)" stroke-width="1.5"/>
+          <circle cx="1150" cy="115" r="195" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+        </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function runIntroAnimation() {
+      const overlay = document.getElementById("introOverlay");
+      const track = document.getElementById("introTrack");
+      const selector = document.getElementById("introSelector");
+      const status = document.getElementById("introStatus");
+      const skipBtn = document.getElementById("introSkipBtn");
+
+      const miniThemes = [
+        { title: "Executive Pitch", bg: "#ea580c", fg: "#fff", bar: "#fde047" },
+        { title: "Academic Honor", bg: "#fffbeb", fg: "#1c1917", bar: "#f59e0b" },
+        { title: "Brand Horizon", bg: "#1c1917", fg: "#fff", bar: "#facc15" },
+        { title: "Annual Report", bg: "#ffffff", fg: "#1c1917", bar: "#f97316" },
+        { title: "Startup Deck", bg: "#f59e0b", fg: "#1c1917", bar: "#ffffff" },
+        { title: "Aura Signature", bg: "#fef08a", fg: "#1c1917", bar: "#ea580c" }
+      ];
+
+      const totalCards = 18;
+      const targetIndex = 12;
+      let html = "";
+      for (let i = 0; i < totalCards; i++) {
+        const m = miniThemes[i % miniThemes.length];
+        html += `
+          <div class="mini-slide" data-idx="${i}" style="background:${m.bg}; color:${m.fg};">
+            <div class="mini-bar" style="background:${m.bar};"></div>
+            <div class="mini-title">${m.title}</div>
+            <div class="mini-lines">
+              <div class="mini-col" style="height:12px; background:${m.bar};"></div>
+              <div class="mini-col" style="height:22px; background:${m.bar};"></div>
+              <div class="mini-col" style="height:16px; background:${m.bar};"></div>
+              <div class="mini-col" style="height:24px; background:${m.bar};"></div>
+            </div>
+          </div>`;
+      }
+      track.innerHTML = html;
+
+      const step = 224 + 18;
+      const stageWidth = document.querySelector(".intro-stage").offsetWidth;
+      const centerOffset = (stageWidth / 2) - 112;
+      track.style.transform = `translateX(${centerOffset + step * 2}px)`;
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          track.style.transition = "transform 1.75s cubic-bezier(0.12, 0.92, 0.2, 1)";
+          track.style.transform = `translateX(${centerOffset - (targetIndex * step)}px)`;
+        });
+      });
+
+      const t1 = setTimeout(() => {
+        const chosenCard = track.querySelector(`[data-idx="${targetIndex}"]`);
+        if (chosenCard) chosenCard.classList.add("chosen");
+        selector.classList.add("locked");
+        status.textContent = "Алтлаг Aura-тай төгс загвар сонгогдлоо ✦";
+        status.style.color = "#d97706";
+      }, 1780);
+
+      let introFinished = false;
+      const finishIntro = () => {
+        if (introFinished) return;
+        introFinished = true;
+        clearTimeout(t1);
+        clearTimeout(t2);
+        overlay.classList.add("hide");
+        setTimeout(() => {
+          overlay.style.display = "none";
+          if (!currentSession) {
+            openModalById("entryWarningModal");
+          }
+          // Вэбсайт орсны дараа анимэ дүр гарч буудна, цааш 30 секунд тутам давтагдана
+          setTimeout(triggerAnimeEnergyBlast, 900);
+          setInterval(triggerAnimeEnergyBlast, 30000);
+        }, 600);
+      };
+
+      const t2 = setTimeout(finishIntro, 2650);
+      skipBtn.addEventListener("click", finishIntro);
+    }
+
+    // =========================================================================
+    // 1. ӨГӨГДӨЛ БА ЖИШЭЭ ЗУРАГ
+    // =========================================================================
+    function createLuxurySlide(title, subtitle, bg1, bg2, isLight = false) {
+      const textColor = isLight ? "#1c1917" : "#ffffff";
+      const subColor = isLight ? "#78716c" : "rgba(255,255,255,0.88)";
+      const accent = isLight ? "#f59e0b" : "#fde047";
+      const boxBg = isLight ? "rgba(250,204,21,0.22)" : "rgba(255,255,255,0.18)";
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="900" height="506" viewBox="0 0 900 506">
+          <defs>
+            <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${bg1}"/>
+              <stop offset="100%" stop-color="${bg2}"/>
+            </linearGradient>
+          </defs>
+          <rect width="900" height="506" fill="url(#g)"/>
+          <circle cx="780" cy="95" r="170" fill="rgba(253,224,71,0.22)"/>
+          <circle cx="110" cy="445" r="130" fill="rgba(255,255,255,0.14)"/>
+          <rect x="70" y="105" width="76" height="6" rx="3" fill="${accent}"/>
+          <text x="70" y="200" fill="${textColor}" font-family="Georgia, serif" font-size="44" font-weight="bold">${title}</text>
+          <text x="70" y="256" fill="${subColor}" font-family="Arial, sans-serif" font-size="22">${subtitle}</text>
+          <rect x="70" y="328" width="250" height="52" rx="12" fill="${boxBg}"/>
+          <text x="98" y="360" fill="${textColor}" font-family="Arial, sans-serif" font-size="18" font-weight="bold">✦ AURA • 16:9 4K</text>
+        </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    const DEFAULT_DATA = {
+      settings: {
+        brandBadge: "AURA",
+        brandName: "SlideStudio",
+        bannerType: "image", // 'image' | 'video-idb' | 'video-url'
+        bannerImage: createDefaultBanner(),
+        heroPill: "✦ Алтлаг Aura • Премиум Илтгэлийн Урлаг",
+        heroTitle: "Анхны Сэтгэгдлээр Ялалт Байгуул.",
+        heroSubtitle: "Цаг хэмнэж, санаагаа дээд зэрэглэлийн дизайнаар амилуул. Заавал бүртгүүлж нэвтэрсний дараа захиалгаа өгөөрэй.",
+        stepsText: "01. Нэвтрэх → 02. Захиалах → 03. Авах",
+        buyNotice: "✦ Шуурхай захиалга: Нэвтэрсний дараа доорх утас руу залгах эсвэл Facebook хаяг руу загварын кодыг илгээнэ үү. Бид бүрэн эх файлыг (.pptx) Messenger-ээр шууд явуулна.",
+        footerText: "© 2026 AURA SlideStudio — Таны илтгэлийн үнэ цэнийг өсгөх уран сэтгэмжийн шийдлүүд",
+        phone: "99112233",
+        fbName: "AURA SlideStudio Mongolia",
+        fbUrl: "https://facebook.com/yourpage",
+        messengerUrl: "https://m.me/yourpage"
+      },
+      templates: [
+        {
+          code: "AURA-01",
+          title: "Executive Pitch — Хөрөнгө Оруулалтын Илтгэл",
+          category: "Бизнес",
+          totalSlides: 24,
+          price: "25,000₮",
+          description: "Хөрөнгө оруулагчид болон удирдлагын багт санаагаа хүчирхэг, итгэл төрүүлэхүйцээр танилцуулах тансаг 24 слайд.",
+          slide1: createLuxurySlide("EXECUTIVE PITCH", "Хөрөнгө Оруулалтын Загвар • 24 Slide", "#ea580c", "#f59e0b"),
+          extraSlides: [
+            createLuxurySlide("САНХҮҮГИЙН ЗАГВАР", "Түгжээтэй Slide 02", "#fffbeb", "#fef3c7", true),
+            createLuxurySlide("ӨСӨЛТИЙН ГРАФИК", "Түгжээтэй Slide 03", "#d97706", "#facc15"),
+            createLuxurySlide("БАГИЙН БҮТЭЦ", "Түгжээтэй Slide 04", "#fff7ed", "#ffedd5", true)
+          ]
+        },
+        {
+          code: "AURA-02",
+          title: "Academic Honor — Шилдэг Диплом & Судалгаа",
+          category: "Боловсрол",
+          totalSlides: 18,
+          price: "15,000₮",
+          description: "Дипломын хамгаалалт, эрдэм шинжилгээний илтгэлд таны хөдөлмөрийг цэгцтэй, нэр хүндтэй харагдуулах 18 слайд.",
+          slide1: createLuxurySlide("ACADEMIC HONOR", "Эрдэм Шинжилгээ ба Диплом • 18 Slide", "#fffbeb", "#fef08a", true),
+          extraSlides: []
+        },
+        {
+          code: "AURA-03",
+          title: "Brand Horizon — Маркетинг Стратеги",
+          category: "Маркетинг",
+          totalSlides: 28,
+          price: "28,000₮",
+          description: "Брэнд хөгжүүлэлт, сошиал кампанит ажил болон бүтээгдэхүүний нээлтэд анхаарал татах эрч хүчтэй 28 слайд.",
+          slide1: createLuxurySlide("BRAND HORIZON", "Маркетинг Стратеги • 28 Slide", "#c2410c", "#f97316"),
+          extraSlides: []
+        },
+        {
+          code: "AURA-04",
+          title: "Annual Signature — Жилийн Тайлан & Аналитик",
+          category: "Тайлан",
+          totalSlides: 20,
+          price: "20,000₮",
+          description: "Тоон үзүүлэлт, KPI болон компанийн амжилтыг төгс инфографикаар илэрхийлэх сэтгүүл мэт тансаг загвар.",
+          slide1: createLuxurySlide("ANNUAL SIGNATURE", "Жилийн Тайлан ба Аналитик • 20 Slide", "#1c1917", "#44403c"),
+          extraSlides: []
+        },
+        {
+          code: "AURA-05",
+          title: "Startup Vision — Шинэ Төслийн Танилцуулга",
+          category: "Бизнес",
+          totalSlides: 16,
+          price: "18,000₮",
+          description: "Шинэ санаа, стартап төслийг хурдан бөгөөд ойлгомжтой тайлбарлах динамик 16 слайд.",
+          slide1: createLuxurySlide("STARTUP VISION", "Шинэ Төслийн Загвар • 16 Slide", "#f59e0b", "#fde047", true),
+          extraSlides: []
+        },
+        {
+          code: "AURA-06",
+          title: "Creative Portfolio — Бүтээлч Танилцуулга",
+          category: "Маркетинг",
+          totalSlides: 22,
+          price: "22,000₮",
+          description: "Дизайнер, агентлаг, хувь хүний бүтээлийн цомог танилцуулахад зориулсан өвөрмөц загвар.",
+          slide1: createLuxurySlide("CREATIVE STUDIO", "Портфолио Загвар • 22 Slide", "#fff7ed", "#fed7aa", true),
+          extraSlides: []
+        }
+      ]
+    };
+
+    const STORAGE_KEY = "auraslides_data_v9";
+    const USERS_KEY = "auraslides_users_v9";
+    const DEV_ACCOUNTS_KEY = "auraslides_dev_accounts_v9";
+    const SESSION_KEY = "auraslides_session_v9";
+    const REQUESTS_KEY = "auraslides_creator_requests_v9";
+
+    let siteData = loadJson(STORAGE_KEY, DEFAULT_DATA);
+    let currentSession = loadJson(SESSION_KEY, null);
+    let currentFilter = "Бүгд";
+    let tempExtraSlides = [];
+
+    function loadJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : structuredClone(fallback);
+      } catch {
+        return structuredClone(fallback);
+      }
+    }
+
+    function saveSiteData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData));
+      } catch {
+        showToast("⚠️ Санах ой дүүрсэн тул жижиг зураг оруулна уу.");
+      }
+    }
+
+    function saveSession(session) {
+      currentSession = session;
+      if (session) localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      else localStorage.removeItem(SESSION_KEY);
+      updateHeaderAuthUI();
+      updateAuthGuardUI();
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 3400);
+    }
+
+    function openModalById(id) {
+      document.getElementById(id).classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModalById(id) {
+      document.getElementById(id).classList.remove("open");
+      if (!document.querySelector(".modal-backdrop.open")) {
+        document.body.style.overflow = "";
+      }
+    }
+
+    document.querySelectorAll("[data-close]").forEach(b => {
+      b.addEventListener("click", () => closeModalById(b.dataset.close));
+    });
+
+    document.querySelectorAll(".modal-backdrop").forEach(m => {
+      m.addEventListener("click", e => {
+        if (e.target === m) closeModalById(m.id);
+      });
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        document.querySelectorAll(".modal-backdrop.open").forEach(m => closeModalById(m.id));
+      }
+    });
+
+    const scrollTopBtn = document.getElementById("scrollTopBtn");
+    window.addEventListener("scroll", () => {
+      scrollTopBtn.classList.toggle("visible", window.scrollY > 320);
+    });
+    scrollTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+    // =========================================================================
+    // ХЭРЭГЛЭГЧ НЭВТРЭЭГҮЙ ҮЕИЙН ХАМГААЛАЛТ
+    // =========================================================================
+    function updateAuthGuardUI() {
+      const banner = document.getElementById("topWarningBanner");
+      const detailWarn = document.getElementById("detailAuthWarning");
+      const creatorWarn = document.getElementById("creatorAuthWarning");
+
+      if (currentSession) {
+        banner.style.display = "none";
+        detailWarn.style.display = "none";
+        creatorWarn.style.display = "none";
+        closeModalById("entryWarningModal");
+        closeModalById("orderBlockedModal");
+      } else {
+        banner.style.display = "block";
+        detailWarn.style.display = "block";
+        creatorWarn.style.display = "block";
+      }
+    }
+
+    function triggerOrderBlockedError() {
+      openModalById("orderBlockedModal");
+      showToast("❌ ЗАХИАЛГА АЛДААТАЙ! Эхлээд нэвтэрнэ үү.");
+    }
+
+    document.getElementById("bannerAuthBtn").addEventListener("click", () => {
+      switchAuthView("login");
+      openModalById("authModal");
+    });
+
+    document.getElementById("entryGoAuthBtn").addEventListener("click", () => {
+      closeModalById("entryWarningModal");
+      switchAuthView("register");
+      openModalById("authModal");
+    });
+
+    document.getElementById("blockedGoAuthBtn").addEventListener("click", () => {
+      closeModalById("orderBlockedModal");
+      switchAuthView("register");
+      openModalById("authModal");
+    });
+
+    // =========================================================================
+    // 2. ВЭБСАЙТ БА ДЭЭД БАННЕР (ЗУРАГ / БИЧЛЭГ) ЗУРАХ
+    // =========================================================================
+    function isVideoUrl(url) {
+      return /\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(url || "") || (url || "").startsWith("data:video/");
+    }
+
+    async function renderBannerMedia() {
+      const s = siteData.settings;
+      const imgEl = document.getElementById("heroBannerImg");
+      const vidEl = document.getElementById("heroBannerVideo");
+
+      if (currentBannerVideoObjUrl) {
+        URL.revokeObjectURL(currentBannerVideoObjUrl);
+        currentBannerVideoObjUrl = null;
+      }
+
+      if (s.bannerType === "video-idb") {
+        const blob = await getBannerVideoBlob();
+        if (blob) {
+          currentBannerVideoObjUrl = URL.createObjectURL(blob);
+          vidEl.src = currentBannerVideoObjUrl;
+          vidEl.style.display = "block";
+          imgEl.style.display = "none";
+          vidEl.play().catch(() => {});
+          return;
+        }
+      }
+
+      if (s.bannerType === "video-url" || isVideoUrl(s.bannerImage)) {
+        vidEl.src = s.bannerImage;
+        vidEl.style.display = "block";
+        imgEl.style.display = "none";
+        vidEl.play().catch(() => {});
+        return;
+      }
+
+      vidEl.pause();
+      vidEl.removeAttribute("src");
+      vidEl.style.display = "none";
+      imgEl.src = s.bannerImage || DEFAULT_DATA.settings.bannerImage;
+      imgEl.style.display = "block";
+    }
+
+    function renderAll() {
+      const s = siteData.settings;
+      document.getElementById("brandBadge").textContent = s.brandBadge;
+      document.getElementById("brandName").textContent = s.brandName;
+      document.getElementById("heroPill").textContent = s.heroPill;
+      document.getElementById("heroTitle").textContent = s.heroTitle;
+      document.getElementById("heroSubtitle").textContent = s.heroSubtitle;
+      document.getElementById("stepsBar").textContent = s.stepsText;
+      document.getElementById("footerText").textContent = s.footerText;
+
+      document.getElementById("headerPhoneText").textContent = s.phone;
+      document.getElementById("headerPhoneLink").href = `tel:${s.phone}`;
+      document.getElementById("headerFbLink").href = s.fbUrl;
+
+      renderBannerMedia();
+      renderFilters();
+      renderTemplates();
+      updateHeaderAuthUI();
+      updateAuthGuardUI();
+    }
+
+    async function handleBannerFileUpload(file) {
+      if (!file) return;
+      if (file.type.startsWith("video/")) {
+        try {
+          await saveBannerVideoBlob(file);
+          siteData.settings.bannerType = "video-idb";
+          siteData.settings.bannerImage = "";
+          saveSiteData();
+          renderBannerMedia();
+          showToast("🎬 Баннер бичлэг амжилттай орлоо!");
+        } catch {
+          showToast("⚠️ Энэ бичлэгийг хадгалахад алдаа гарлаа.");
+        }
+      } else if (file.type.startsWith("image/")) {
+        await clearBannerVideoBlob();
+        compressImageFile(file, (url) => {
+          siteData.settings.bannerType = "image";
+          siteData.settings.bannerImage = url;
+          saveSiteData();
+          renderBannerMedia();
+          showToast("🖼️ Баннер зураг амжилттай солигдлоо!");
+        }, 1400);
+      }
+    }
+
+    document.getElementById("devBannerEditBtn").addEventListener("click", () => {
+      document.getElementById("quickBannerFile").click();
+    });
+
+    document.getElementById("quickBannerFile").addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (file) handleBannerFileUpload(file);
+      e.target.value = "";
+    });
+
+    function renderFilters() {
+      const cats = ["Бүгд", ...new Set(siteData.templates.map(t => t.category).filter(Boolean))];
+      if (!cats.includes(currentFilter)) currentFilter = "Бүгд";
+
+      const el = document.getElementById("filters");
+      el.innerHTML = cats.map(c => `
+        <button class="filter-btn ${c === currentFilter ? "active" : ""}" data-cat="${escapeHtml(c)}">
+          ${escapeHtml(c)}
+        </button>
+      `).join("") + `
+        <button type="button" class="creator-menu-btn" id="barCreatorBtn">✦ Creator</button>
+      `;
+
+      el.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentFilter = btn.dataset.cat;
+          renderFilters();
+          renderTemplates();
+        });
+      });
+
+      document.getElementById("barCreatorBtn").addEventListener("click", openCreatorModal);
+    }
+
+    function renderTemplates() {
+      const list = currentFilter === "Бүгд"
+        ? siteData.templates
+        : siteData.templates.filter(t => t.category === currentFilter);
+
+      document.getElementById("templateCountTag").textContent = `Нийт ${list.length} загвар`;
+
+      const grid = document.getElementById("templateGrid");
+      if (list.length === 0) {
+        grid.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:var(--muted); padding:36px 0;">Энэ ангилалд загвар алга байна.</p>`;
+        return;
+      }
+
+      grid.innerHTML = list.map((item, idx) => {
+        const realIdx = siteData.templates.indexOf(item);
+        return `
+          <article class="card" style="animation-delay:${Math.min(idx * 0.06, 0.4)}s, ${idx * 0.3}s;">
+            <div class="card-thumb" onclick="openDetailModal(${realIdx})">
+              <img src="${item.slide1}" alt="${escapeHtml(item.title)}" />
+              <span class="badge-code">${escapeHtml(item.code)}</span>
+              <span class="badge-slides">${item.totalSlides} Slide</span>
+            </div>
+            <div class="card-body">
+              <div class="card-cat">${escapeHtml(item.category)}</div>
+              <h3 class="card-title">${escapeHtml(item.title)}</h3>
+              <p class="card-desc">${escapeHtml(item.description)}</p>
+              <div class="card-footer">
+                <div class="price">${escapeHtml(item.price)}</div>
+                <button class="btn btn-primary btn-sm" onclick="openDetailModal(${realIdx})">Үзэх / Авах</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function openDetailModal(index) {
+      const item = siteData.templates[index];
+      const s = siteData.settings;
+      if (!item) return;
+
+      document.getElementById("modalCode").textContent = `ЗАГВАРЫН КОД • ${item.code}`;
+      document.getElementById("modalTitle").textContent = item.title;
+      document.getElementById("modalMainImg").src = item.slide1;
+      document.getElementById("modalPrice").textContent = item.price;
+      document.getElementById("modalDesc").textContent = item.description;
+      document.getElementById("copyCodeText").textContent = item.code;
+      document.getElementById("modalBuyNotice").textContent = s.buyNotice;
+
+      const rem = Math.max(1, item.totalSlides - 1);
+      document.getElementById("lockedCountText").textContent =
+        `Үлдсэн ${rem} слайд түгжээтэй (Захиалсны дараа бүрэн эхээрээ нээгдэнэ)`;
+
+      const extra = Array.isArray(item.extraSlides) && item.extraSlides.length > 0
+        ? item.extraSlides
+        : [item.lockedPreview || item.slide1, item.lockedPreview || item.slide1, item.lockedPreview || item.slide1];
+
+      document.getElementById("lockedGrid").innerHTML = extra.map((imgSrc, i) => `
+        <div class="locked-slide">
+          <img src="${imgSrc}" alt="Slide ${i + 2}" />
+          <div class="lock-overlay"><span>🔒</span>Slide 0${i + 2}</div>
+        </div>
+      `).join("");
+
+      const fbBtn = document.getElementById("modalFbBtn");
+      const callBtn = document.getElementById("modalCallBtn");
+      fbBtn.href = s.messengerUrl;
+      callBtn.href = `tel:${s.phone}`;
+      document.getElementById("modalPhoneText").textContent = s.phone;
+      document.getElementById("modalFbName").textContent = s.fbName;
+
+      fbBtn.onclick = (e) => { if (!currentSession) { e.preventDefault(); triggerOrderBlockedError(); } };
+      callBtn.onclick = (e) => { if (!currentSession) { e.preventDefault(); triggerOrderBlockedError(); } };
+
+      const copyBtn = document.getElementById("copyCodeBtn");
+      copyBtn.textContent = "Хуулах";
+      copyBtn.onclick = () => {
+        if (!currentSession) return triggerOrderBlockedError();
+        navigator.clipboard.writeText(item.code).then(() => {
+          copyBtn.textContent = "Хуулагдлаа ✓";
+          showToast(`"${item.code}" код хуулагдлаа!`);
+          setTimeout(() => copyBtn.textContent = "Хуулах", 2000);
+        });
+      };
+
+      updateAuthGuardUI();
+      openModalById("detailModal");
+    }
+
+    // =========================================================================
+    // 3. CREATOR — ТУСГАЙ ЗАХИАЛГА & NOTIFICATION
+    // =========================================================================
+    function openCreatorModal() {
+      const msg = document.getElementById("creatorSuccessMsg");
+      msg.style.display = "none";
+      if (currentSession) {
+        if (!document.getElementById("reqCustomerName").value) document.getElementById("reqCustomerName").value = currentSession.name || "";
+        if (!document.getElementById("reqCustomerPhone").value) document.getElementById("reqCustomerPhone").value = currentSession.phone || "";
+      }
+      updateAuthGuardUI();
+      openModalById("creatorModal");
+    }
+
+    document.getElementById("headerCreatorBtn").addEventListener("click", openCreatorModal);
+
+    document.getElementById("creatorRequestForm").addEventListener("submit", e => {
+      e.preventDefault();
+      if (!currentSession) return triggerOrderBlockedError();
+
+      const name = document.getElementById("reqCustomerName").value.trim();
+      const phone = document.getElementById("reqCustomerPhone").value.trim();
+      const style = document.getElementById("reqStyle").value.trim();
+      const audience = document.getElementById("reqAudience").value.trim();
+      const topic = document.getElementById("reqTopic").value.trim();
+      const designNotes = document.getElementById("reqDesignNotes").value.trim();
+
+      const requests = loadJson(REQUESTS_KEY, []);
+      const now = new Date();
+      const timeStr = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+
+      requests.unshift({ id: Date.now(), name, phone, style, audience, topic, designNotes, createdAt: timeStr, status: "new" });
+      localStorage.setItem(REQUESTS_KEY, JSON.stringify(requests));
+      e.target.reset();
+
+      const msg = document.getElementById("creatorSuccessMsg");
+      msg.textContent = `✓ Таны хүсэлт амжилттай илгээгдлээ! PowerPoint бэлэн болохоор бид ${phone} дугаар руу залгаж хэлэх болно.`;
+      msg.style.display = "block";
+
+      updateNotificationBadges();
+      if (currentSession && currentSession.role === "developer") renderDevRequestsList();
+      showToast("✦ Захиалгын хүсэлт амжилттай илгээгдлээ!");
+    });
+
+    function getNewRequestsCount() {
+      return loadJson(REQUESTS_KEY, []).filter(r => r.status === "new").length;
+    }
+
+    function updateNotificationBadges() {
+      const count = getNewRequestsCount();
+      const headerBadge = document.getElementById("headerDevNotifBadge");
+      const sidebarBadge = document.getElementById("sidebarNotifBadge");
+      if (count > 0) {
+        headerBadge.textContent = count;
+        headerBadge.style.display = "inline-flex";
+        sidebarBadge.textContent = count;
+        sidebarBadge.style.display = "inline-flex";
+      } else {
+        headerBadge.style.display = "none";
+        sidebarBadge.style.display = "none";
+      }
+    }
+
+    // =========================================================================
+    // 4. ХЭРЭГЛЭГЧ БА DEVELOPER БҮРТГЭЛ / НЭВТРЭЛТ
+    // =========================================================================
+    function updateHeaderAuthUI() {
+      const openAuthBtn = document.getElementById("openAuthBtn");
+      const userChip = document.getElementById("userChip");
+      const userChipName = document.getElementById("userChipName");
+      const openDevBtn = document.getElementById("openDevPanelBtn");
+      const devBannerBtn = document.getElementById("devBannerEditBtn");
+
+      if (currentSession) {
+        openAuthBtn.style.display = "none";
+        userChip.style.display = "flex";
+        if (currentSession.role === "developer") {
+          userChipName.textContent = `🛠 ${currentSession.name}`;
+          openDevBtn.style.display = "inline-flex";
+          devBannerBtn.style.display = "inline-flex";
+          updateNotificationBadges();
+        } else {
+          userChipName.textContent = `✦ ${currentSession.name}`;
+          openDevBtn.style.display = "none";
+          devBannerBtn.style.display = "none";
+        }
+      } else {
+        openAuthBtn.style.display = "inline-flex";
+        userChip.style.display = "none";
+        openDevBtn.style.display = "none";
+        devBannerBtn.style.display = "none";
+      }
+    }
+
+    function clearAuthMessages() {
+      document.getElementById("authError").style.display = "none";
+      document.getElementById("authSuccess").style.display = "none";
+    }
+
+    function showAuthError(msg) {
+      clearAuthMessages();
+      const el = document.getElementById("authError");
+      el.textContent = msg;
+      el.style.display = "block";
+      el.classList.remove("shake");
+      void el.offsetWidth;
+      el.classList.add("shake");
+    }
+
+    function showAuthSuccess(msg) {
+      clearAuthMessages();
+      const el = document.getElementById("authSuccess");
+      el.textContent = msg;
+      el.style.display = "block";
+    }
+
+    function switchAuthView(mode) {
+      clearAuthMessages();
+      const userTabs = document.getElementById("userAuthTabs");
+      const uLogin = document.getElementById("userLoginForm");
+      const uReg = document.getElementById("userRegisterForm");
+      const dLogin = document.getElementById("devLoginForm");
+      const dReg = document.getElementById("devRegisterForm");
+      const title = document.getElementById("authModalTitle");
+      const devBtn = document.getElementById("openDevTrigger");
+
+      [uLogin, uReg, dLogin, dReg].forEach(f => f.style.display = "none");
+      const devs = loadJson(DEV_ACCOUNTS_KEY, []);
+
+      if (mode === "developer") {
+        userTabs.style.display = "none";
+        devBtn.style.visibility = "hidden";
+        if (devs.length === 0) {
+          title.textContent = "Developer Бүртгүүлэх";
+          dReg.style.display = "block";
+        } else {
+          title.textContent = "Developer Нэвтрэх";
+          dLogin.style.display = "block";
+        }
+      } else {
+        userTabs.style.display = "flex";
+        devBtn.style.visibility = "visible";
+        title.textContent = "Тавтай морилно уу";
+        document.querySelectorAll("[data-user-tab]").forEach(b => b.classList.toggle("active", b.dataset.userTab === mode));
+        if (mode === "login") uLogin.style.display = "block";
+        else uReg.style.display = "block";
+      }
+    }
+
+    document.getElementById("openAuthBtn").addEventListener("click", () => { switchAuthView("login"); openModalById("authModal"); });
+    document.querySelectorAll("[data-user-tab]").forEach(b => b.addEventListener("click", () => switchAuthView(b.dataset.userTab)));
+    document.getElementById("openDevTrigger").addEventListener("click", () => switchAuthView("developer"));
+    document.querySelectorAll(".back-to-user").forEach(b => b.addEventListener("click", () => switchAuthView("login")));
+    document.getElementById("logoutBtn").addEventListener("click", () => { saveSession(null); showToast("Амжилттай гарлаа"); });
+
+    document.getElementById("userRegisterForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = document.getElementById("regName").value.trim();
+      const phone = document.getElementById("regPhone").value.trim();
+      const pass = document.getElementById("regPass").value;
+      if (pass.length < 4) return showAuthError("Нууц үг дор хаяж 4 тэмдэгт байх ёстой.");
+      const users = loadJson(USERS_KEY, []);
+      if (users.some(u => u.phone === phone)) return showAuthError("Энэ дугаар бүртгэлтэй байна.");
+      users.push({ name, phone, pass });
+      localStorage.setItem(USERS_KEY, JSON.stringify(users));
+      saveSession({ role: "user", name, phone });
+      e.target.reset();
+      closeModalById("authModal");
+      showToast(`Тавтай морил, ${name}! Одоо чөлөөтэй захиалга өгч болно.`);
+    });
+
+    document.getElementById("userLoginForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const phone = document.getElementById("loginPhone").value.trim();
+      const pass = document.getElementById("loginPass").value;
+      const found = loadJson(USERS_KEY, []).find(u => u.phone === phone && u.pass === pass);
+      if (!found) return showAuthError("Утасны дугаар эсвэл нууц үг буруу байна.");
+      saveSession({ role: "user", name: found.name, phone: found.phone });
+      e.target.reset();
+      closeModalById("authModal");
+      showToast(`Сайн байна уу, ${found.name}! Одоо захиалга өгөх боломжтой.`);
+    });
+
+    document.getElementById("devRegisterForm").addEventListener("submit", e => {
+      e.preventDefault();
+      if (loadJson(DEV_ACCOUNTS_KEY, []).length > 0) {
+        switchAuthView("developer");
+        return showAuthError("Developer аль хэдийн бүртгэгдсэн байна.");
+      }
+      const secret = document.getElementById("devRegSecret").value.trim();
+      const phone = document.getElementById("devRegPhone").value.trim();
+      const username = document.getElementById("devRegUser").value.trim();
+      const password = document.getElementById("devRegPass").value;
+      const wordPass = document.getElementById("devRegWordPass").value.trim();
+      if (secret !== DEV_SECRET_CODE) return showAuthError("Нууц код буруу байна! Бүртгүүлэх боломжгүй.");
+      if (password.length < 4 || wordPass.length < 2) return showAuthError("Нууц үг болон үгэн нууц үгээ гүйцэд оруулна уу.");
+      localStorage.setItem(DEV_ACCOUNTS_KEY, JSON.stringify([{ phone, username, password, wordPass }]));
+      e.target.reset();
+      switchAuthView("developer");
+      showAuthSuccess("Анхны Developer бүртгэгдлээ! Бүртгүүлэх хэсэг хаагдсан тул одоо нэвтэрнэ үү.");
+    });
+
+    document.getElementById("devLoginForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const phone = document.getElementById("devLoginPhone").value.trim();
+      const username = document.getElementById("devLoginUser").value.trim();
+      const password = document.getElementById("devLoginPass").value;
+      const wordPass = document.getElementById("devLoginWordPass").value.trim();
+      const matched = loadJson(DEV_ACCOUNTS_KEY, []).find(d => d.phone === phone && d.username === username && d.password === password && d.wordPass === wordPass);
+      if (!matched) return showAuthError("Мэдээлэл буруу байна! 4 талбарыг бүгдийг нь зөв оруулна уу.");
+      saveSession({ role: "developer", name: matched.username, phone: matched.phone });
+      e.target.reset();
+      closeModalById("authModal");
+      const newCount = getNewRequestsCount();
+      showToast(newCount > 0 ? `🔔 Танд ${newCount} шинэ Creator хүсэлт ирсэн байна!` : "Developer горим нээгдлээ!");
+      openDeveloperPanel();
+    });
+
+    // =========================================================================
+    // 5. DEVELOPER УДИРДЛАГЫН САМБАР
+    // =========================================================================
+    function switchDevTab(tab) {
+      document.querySelectorAll("[data-dev-tab]").forEach(b => b.classList.toggle("active", b.dataset.devTab === tab));
+      document.getElementById("devRequestsTab").style.display = tab === "requests" ? "block" : "none";
+      document.getElementById("devTextsForm").style.display = tab === "texts" ? "block" : "none";
+      document.getElementById("devContactForm").style.display = tab === "contact" ? "block" : "none";
+      document.getElementById("devDesignsList").style.display = tab === "designs" ? "block" : "none";
+      document.getElementById("devDesignForm").style.display = tab === "add" ? "block" : "none";
+    }
+
+    document.querySelectorAll("[data-dev-tab]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (btn.dataset.devTab === "add" && document.getElementById("editingIndex").value === "-1") resetDesignForm();
+        switchDevTab(btn.dataset.devTab);
+      });
+    });
+
+    function openDeveloperPanel() {
+      if (!currentSession || currentSession.role !== "developer") return;
+      const s = siteData.settings;
+      document.getElementById("editBannerUrl").value = s.bannerType === "video-idb" ? "[Хадгалсан бичлэг тоглож байна]" : (s.bannerImage || "");
+      document.getElementById("editBannerFile").value = "";
+      document.getElementById("editBrandBadge").value = s.brandBadge;
+      document.getElementById("editBrandName").value = s.brandName;
+      document.getElementById("editHeroPill").value = s.heroPill;
+      document.getElementById("editSteps").value = s.stepsText;
+      document.getElementById("editHeroTitle").value = s.heroTitle;
+      document.getElementById("editHeroSubtitle").value = s.heroSubtitle;
+      document.getElementById("editFooterText").value = s.footerText;
+
+      document.getElementById("editPhone").value = s.phone;
+      document.getElementById("editFbName").value = s.fbName;
+      document.getElementById("editFbUrl").value = s.fbUrl;
+      document.getElementById("editMessengerUrl").value = s.messengerUrl;
+      document.getElementById("editBuyNotice").value = s.buyNotice;
+
+      renderDevRequestsList();
+      renderDevDesignsList();
+      updateNotificationBadges();
+      switchDevTab(getNewRequestsCount() > 0 ? "requests" : "texts");
+      openModalById("devModal");
+    }
+
+    document.getElementById("openDevPanelBtn").addEventListener("click", openDeveloperPanel);
+
+    document.getElementById("editBannerFile").addEventListener("change", async e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      await handleBannerFileUpload(file);
+      document.getElementById("editBannerUrl").value = file.type.startsWith("video/") ? "[Хадгалсан бичлэг тоглож байна]" : siteData.settings.bannerImage;
+    });
+
+    document.getElementById("resetBannerImgBtn").addEventListener("click", async () => {
+      await clearBannerVideoBlob();
+      siteData.settings.bannerType = "image";
+      siteData.settings.bannerImage = DEFAULT_DATA.settings.bannerImage;
+      document.getElementById("editBannerUrl").value = DEFAULT_DATA.settings.bannerImage;
+      document.getElementById("editBannerFile").value = "";
+      saveSiteData();
+      renderBannerMedia();
+      showToast("Анхны баннер сэргээгдлээ");
+    });
+
+    function renderDevRequestsList() {
+      const requests = loadJson(REQUESTS_KEY, []);
+      const box = document.getElementById("devRequestsList");
+      if (requests.length === 0) {
+        box.innerHTML = `<p style="color:var(--muted); text-align:center; padding:34px 0;">Одоогоор Creator захиалгын хүсэлт ирээгүй байна.</p>`;
+        return;
+      }
+      box.innerHTML = requests.map(r => `
+        <div class="req-card ${r.status === "new" ? "is-new" : ""}">
+          <div class="req-top">
+            <div>
+              <strong>${escapeHtml(r.name)}</strong>
+              <span style="color:var(--muted); font-size:0.82rem; margin-left:8px;">📞 ${escapeHtml(r.phone)} • ${escapeHtml(r.createdAt)}</span>
+            </div>
+            ${r.status === "new" ? `<span class="req-badge-new">🔔 Шинэ хүсэлт</span>` : `<span class="req-badge-done">✅ Болсон (Залгасан)</span>`}
+          </div>
+          <div class="req-meta-grid">
+            <div><span style="color:var(--muted);">Загвар:</span> <strong>${escapeHtml(r.style)}</strong></div>
+            <div><span style="color:var(--muted);">Хэнд харуулах:</span> <strong>${escapeHtml(r.audience)}</strong></div>
+            <div style="grid-column:1/-1;"><span style="color:var(--muted);">Сэдэв:</span> <strong>${escapeHtml(r.topic)}</strong></div>
+            <div style="grid-column:1/-1;"><span style="color:var(--muted);">Дизайн / Хүсэлт:</span> ${escapeHtml(r.designNotes)}</div>
+          </div>
+          <div class="req-actions">
+            <a href="tel:${escapeHtml(r.phone)}" class="btn btn-call btn-sm">📞 Дугаар руу залгах (${escapeHtml(r.phone)})</a>
+            ${r.status === "new" ? `<button type="button" class="btn btn-success btn-sm" onclick="markRequestDone(${r.id})">✅ Бэлэн болсон (Залгасан)</button>` : ""}
+            <button type="button" class="btn btn-danger btn-sm" onclick="deleteRequest(${r.id})">🗑 Устгах</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function markRequestDone(id) {
+      const requests = loadJson(REQUESTS_KEY, []);
+      const item = requests.find(r => r.id === id);
+      if (item) {
+        item.status = "done";
+        localStorage.setItem(REQUESTS_KEY, JSON.stringify(requests));
+        renderDevRequestsList();
+        updateNotificationBadges();
+        showToast("Захиалга бэлэн болсон гэж тэмдэглэгдлээ ✓");
+      }
+    }
+
+    function deleteRequest(id) {
+      if (!confirm("Энэ хүсэлтийг устгах уу?")) return;
+      const requests = loadJson(REQUESTS_KEY, []).filter(r => r.id !== id);
+      localStorage.setItem(REQUESTS_KEY, JSON.stringify(requests));
+      renderDevRequestsList();
+      updateNotificationBadges();
+      showToast("Хүсэлт устгагдлаа.");
+    }
+
+    document.getElementById("devTextsForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const urlVal = document.getElementById("editBannerUrl").value.trim();
+      if (urlVal && urlVal !== "[Хадгалсан бичлэг тоглож байна]") {
+        await clearBannerVideoBlob();
+        siteData.settings.bannerType = isVideoUrl(urlVal) ? "video-url" : "image";
+        siteData.settings.bannerImage = urlVal;
+      }
+      Object.assign(siteData.settings, {
+        brandBadge: document.getElementById("editBrandBadge").value.trim(),
+        brandName: document.getElementById("editBrandName").value.trim(),
+        heroPill: document.getElementById("editHeroPill").value.trim(),
+        stepsText: document.getElementById("editSteps").value.trim(),
+        heroTitle: document.getElementById("editHeroTitle").value.trim(),
+        heroSubtitle: document.getElementById("editHeroSubtitle").value.trim(),
+        footerText: document.getElementById("editFooterText").value.trim()
+      });
+      saveSiteData();
+      renderAll();
+      showToast("Баннер болон текстүүд хадгалагдлаа!");
+    });
+
+    document.getElementById("devContactForm").addEventListener("submit", e => {
+      e.preventDefault();
+      Object.assign(siteData.settings, {
+        phone: document.getElementById("editPhone").value.trim(),
+        fbName: document.getElementById("editFbName").value.trim(),
+        fbUrl: document.getElementById("editFbUrl").value.trim(),
+        messengerUrl: document.getElementById("editMessengerUrl").value.trim(),
+        buyNotice: document.getElementById("editBuyNotice").value.trim()
+      });
+      saveSiteData();
+      renderAll();
+      showToast("Холбоо барих мэдээлэл хадгалагдлаа!");
+    });
+
+    document.getElementById("resetDefaultBtn").addEventListener("click", async () => {
+      if (confirm("Вэбсайтын загвар болон текстүүдийг анхны байдалд буцаах уу?")) {
+        await clearBannerVideoBlob();
+        siteData = structuredClone(DEFAULT_DATA);
+        saveSiteData();
+        renderAll();
+        openDeveloperPanel();
+        showToast("Анхны өгөгдөл сэргээгдлээ.");
+      }
+    });
+
+    function renderDevDesignsList() {
+      document.getElementById("devDesignCount").textContent = siteData.templates.length;
+      const box = document.getElementById("devDesignsList");
+      if (siteData.templates.length === 0) {
+        box.innerHTML = `<p style="color:var(--muted); text-align:center; padding:20px;">Загвар алга байна.</p>`;
+        return;
+      }
+      box.innerHTML = siteData.templates.map((t, i) => {
+        const extraCount = Array.isArray(t.extraSlides) ? t.extraSlides.length : 0;
+        return `
+          <div class="dev-item-row">
+            <div class="dev-item-info">
+              <img src="${t.slide1}" class="dev-item-thumb" alt="" />
+              <div>
+                <div style="font-weight:700; font-size:0.9rem;">[${escapeHtml(t.code)}] ${escapeHtml(t.title)}</div>
+                <div style="font-size:0.78rem; color:var(--muted);">${escapeHtml(t.category)} • ${t.totalSlides} Slide (${extraCount} нэмэлт зураг) • <strong style="color:var(--orange-deep);">${escapeHtml(t.price)}</strong></div>
+              </div>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="startEditDesign(${i})">✏️ Засах / Slide</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteDesign(${i})">🗑 Устгах</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function deleteDesign(i) {
+      const t = siteData.templates[i];
+      if (t && confirm(`"${t.title}" загварыг устгах уу?`)) {
+        siteData.templates.splice(i, 1);
+        saveSiteData();
+        renderAll();
+        renderDevDesignsList();
+        showToast("Загвар устгагдлаа.");
+      }
+    }
+
+    function renderExtraSlidesStrip() {
+      const strip = document.getElementById("extraSlidesStrip");
+      if (tempExtraSlides.length === 0) {
+        strip.innerHTML = `<span style="font-size:0.8rem; color:var(--muted);">Одоогоор нэмэлт слайд зураг алга (дээрээс олноор сонгож нэмнэ үү)</span>`;
+        return;
+      }
+      strip.innerHTML = tempExtraSlides.map((src, i) => `
+        <div class="slide-chip" title="Slide ${i + 2}">
+          <img src="${src}" alt="Slide ${i + 2}" />
+          <button type="button" class="slide-chip-del" onclick="removeTempExtraSlide(${i})" title="Энэ слайдыг хасах">✕</button>
+        </div>
+      `).join("");
+    }
+
+    function removeTempExtraSlide(idx) {
+      tempExtraSlides.splice(idx, 1);
+      renderExtraSlidesStrip();
+      showToast("Слайд зураг хасагдлаа");
+    }
+
+    function resetDesignForm() {
+      document.getElementById("devDesignForm").reset();
+      document.getElementById("editingIndex").value = "-1";
+      tempExtraSlides = [];
+      renderExtraSlidesStrip();
+      document.getElementById("devAddTabBtn").textContent = "➕ Загвар / Slide нэмэх";
+      document.getElementById("saveDesignSubmitBtn").textContent = "➕ Загвар нэмэх";
+      document.getElementById("cancelEditDesignBtn").style.display = "none";
+    }
+
+    function startEditDesign(i) {
+      const t = siteData.templates[i];
+      if (!t) return;
+      document.getElementById("editingIndex").value = i;
+      document.getElementById("designCode").value = t.code;
+      document.getElementById("designCategory").value = t.category;
+      document.getElementById("designTitle").value = t.title;
+      document.getElementById("designPrice").value = t.price;
+      document.getElementById("designSlides").value = t.totalSlides;
+      document.getElementById("designImg1Url").value = t.slide1;
+      document.getElementById("designDesc").value = t.description;
+      document.getElementById("designImg1File").value = "";
+      document.getElementById("designExtraSlidesFile").value = "";
+
+      tempExtraSlides = Array.isArray(t.extraSlides) ? [...t.extraSlides] : [];
+      renderExtraSlidesStrip();
+
+      document.getElementById("devAddTabBtn").textContent = "✏️ Загвар засаж байна";
+      document.getElementById("saveDesignSubmitBtn").textContent = "💾 Өөрчлөлт хадгалах";
+      document.getElementById("cancelEditDesignBtn").style.display = "inline-flex";
+      switchDevTab("add");
+    }
+
+    document.getElementById("cancelEditDesignBtn").addEventListener("click", () => { resetDesignForm(); switchDevTab("designs"); });
+
+    document.getElementById("clearSlide1Btn").addEventListener("click", () => {
+      document.getElementById("designImg1Url").value = "";
+      document.getElementById("designImg1File").value = "";
+      showToast("1-р Slide зураг цэвэрлэгдлээ");
+    });
+
+    function compressImageFile(file, callback, maxWidth = 900) {
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          callback(canvas.toDataURL("image/jpeg", 0.84));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    document.getElementById("designImg1File").addEventListener("change", e => {
+      if (e.target.files[0]) {
+        compressImageFile(e.target.files[0], url => {
+          document.getElementById("designImg1Url").value = url;
+          showToast("1-р Slide зураг бэлэн ✓");
+        });
+      }
+    });
+
+    document.getElementById("designExtraSlidesFile").addEventListener("change", e => {
+      const files = Array.from(e.target.files || []);
+      if (files.length === 0) return;
+      let loaded = 0;
+      files.forEach(file => {
+        compressImageFile(file, url => {
+          tempExtraSlides.push(url);
+          loaded++;
+          if (loaded === files.length) {
+            renderExtraSlidesStrip();
+            showToast(`${files.length} слайд зураг нэмэгдлээ ✓`);
+          }
+        });
+      });
+    });
+
+    document.getElementById("devDesignForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const idx = parseInt(document.getElementById("editingIndex").value, 10);
+      const code = document.getElementById("designCode").value.trim();
+      const title = document.getElementById("designTitle").value.trim();
+      const category = document.getElementById("designCategory").value.trim();
+      const price = document.getElementById("designPrice").value.trim();
+      const totalSlides = parseInt(document.getElementById("designSlides").value, 10) || 12;
+      const description = document.getElementById("designDesc").value.trim();
+      let slide1 = document.getElementById("designImg1Url").value.trim();
+
+      if (!slide1) {
+        slide1 = createLuxurySlide(title.toUpperCase(), `${category} • ${totalSlides} Slide`, "#ea580c", "#f59e0b");
+      }
+
+      const itemObj = { code, title, category, totalSlides, price, description, slide1, extraSlides: [...tempExtraSlides] };
+
+      if (idx >= 0) {
+        siteData.templates[idx] = itemObj;
+        showToast("Загвар ба слайдууд шинэчлэгдлээ ✦");
+      } else {
+        siteData.templates.unshift(itemObj);
+        showToast("Алтлаг Aura-тай шинэ загвар нэмэгдлээ ✦");
+      }
+
+      saveSiteData();
+      renderAll();
+      renderDevDesignsList();
+      resetDesignForm();
+      switchDevTab("designs");
+    });
+
+    renderAll();
+    runIntroAnimation();
+  </script>
+</body>
+</html>
